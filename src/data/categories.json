@@ -16,6 +16,14 @@
     "status": "active"
   },
   {
+    "id": "agent_development_environment",
+    "name": "ADE",
+    "nameEn": "ADE",
+    "description": "面向编码智能体的开发工作台，集中管理多种 Agent、并行任务、工作区和代码审查。",
+    "descriptionEn": "Agentic development environments for managing multiple coding agents, parallel tasks, workspaces, and code review.",
+    "status": "active"
+  },
+  {
     "id": "efficiency_suite",
     "name": "Search",
     "nameEn": "Search",

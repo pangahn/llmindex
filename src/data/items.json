@@ -2668,5 +2668,134 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "orca",
+    "categoryId": "agent_development_environment",
+    "name": "Orca",
+    "nameEn": "Orca",
+    "company": "Stably AI",
+    "companyEn": "Stably AI",
+    "description": "在独立工作区并行运行多种编码智能体，集中管理终端、浏览器预览和代码改动。",
+    "descriptionEn": "Run coding agents in separate workspaces with integrated terminals, browser previews, and diff review.",
+    "url": "https://orca.dev/",
+    "icon": "orca.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "t3-code",
+    "categoryId": "agent_development_environment",
+    "name": "T3 Code",
+    "nameEn": "T3 Code",
+    "company": "T3 Tools",
+    "companyEn": "T3 Tools",
+    "description": "统一管理多种编码智能体的会话，支持独立工作区、代码差异审查和手机远程操作。",
+    "descriptionEn": "Manage coding-agent threads in one interface with independent worktrees, diff review, and mobile access.",
+    "url": "https://t3.codes/",
+    "icon": "t3-code.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "paradev",
+    "categoryId": "agent_development_environment",
+    "name": "Paradev",
+    "nameEn": "Paradev",
+    "company": "Paradev",
+    "companyEn": "Paradev",
+    "description": "在本地或云端为并行编码任务建立独立工作区，集中管理终端、预览和拉取请求。",
+    "descriptionEn": "Run coding agents in separate local or cloud workspaces with terminals, previews, and pull request review.",
+    "url": "https://paradev.com/",
+    "icon": "paradev.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "multica",
+    "categoryId": "agent_development_environment",
+    "name": "Multica",
+    "nameEn": "Multica",
+    "company": "Multica",
+    "companyEn": "Multica",
+    "description": "在共享看板上向编码智能体分派工单，连接团队机器执行，并在原任务中追踪进度。",
+    "descriptionEn": "Assign issues to coding agents on a shared board and track runs executed on connected machines.",
+    "url": "https://multica.ai/",
+    "icon": "multica.webp",
+    "features": [
+      "Desktop",
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "paseo",
+    "categoryId": "agent_development_environment",
+    "name": "Paseo",
+    "nameEn": "Paseo",
+    "company": "Paseo",
+    "companyEn": "Paseo",
+    "description": "在自有设备上并行运行不同编码智能体，支持独立工作区、改动审查和跨设备接续。",
+    "descriptionEn": "Run coding agents on your own machines with independent worktrees, diff review, and cross-device access.",
+    "url": "https://paseo.sh/",
+    "icon": "paseo.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "conductor",
+    "categoryId": "agent_development_environment",
+    "name": "Conductor",
+    "nameEn": "Conductor",
+    "company": "Conductor",
+    "companyEn": "Conductor",
+    "description": "支持在本地或云端并行运行编码智能体，队友可共享工作区、审查代码和提交改动。",
+    "descriptionEn": "Run coding agents in parallel across Mac and cloud workspaces with shared sessions and code review.",
+    "url": "https://www.conductor.build/",
+    "icon": "conductor.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emdash-classic",
+    "categoryId": "agent_development_environment",
+    "name": "Emdash Classic",
+    "nameEn": "Emdash Classic",
+    "company": "General Action",
+    "companyEn": "General Action",
+    "description": "在本地或远程机器上并行运行编码智能体，支持导入工单、审查代码和查看构建检查。",
+    "descriptionEn": "Run coding agents locally or over SSH, bring in issue context, and review diffs, pull requests, and CI checks.",
+    "url": "https://emdash.com/classic",
+    "icon": "emdash-classic.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
   }
 ]
