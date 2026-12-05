@@ -28,20 +28,25 @@ export const UI_STRINGS = {
       count ? `搜索 ${count} 款 AI 工具、厂商或用途…` : '搜索 AI 工具、厂商或用途…',
     heroStats: (tools: number, sections: number, updated: string) =>
       `精选 ${tools} 款工具 · ${sections} 大场景 · ${updated} 更新`,
-    themeTitle: '切换外观主题（跟随系统 / 浅色 / 深色）',
+    themeTitle: '切换浅色 / 深色模式',
     themeAria: '切换外观主题',
     themeLabels: {
-      system: '外观：跟随系统（点击切换为浅色）',
-      light: '外观：浅色模式（点击切换为深色）',
-      dark: '外观：深色模式（点击切换为跟随系统）',
+      light: '当前：浅色模式（点击切换为深色）',
+      dark: '当前：深色模式（点击切换为浅色）',
     },
     emptyTitle: '未找到匹配的 AI 工具',
-    emptyDesc: '试试换个关键词，比如产品名、厂商或具体用途',
-    emptyReset: '清空搜索',
+    emptyDesc: '试试换个关键词或取消部分标签筛选',
+    emptyReset: '重置筛选',
+    tagFilterLabel: '按功能标签筛选',
+    tagAll: '全部',
+    pinnedTitle: '常用收藏',
+    pinnedClear: '清空',
+    pinAddAria: (name: string) => `收藏 ${name}`,
+    pinRemoveAria: (name: string) => `取消收藏 ${name}`,
     adAriaLabel: '赞助广告',
     adBadge: '广告',
     footerNavLabel: '页脚导航',
-    footerRights: (title: string) => `© 2024–2026 ${title}（llmindex.link） · 保留所有权利`,
+    footerRights: (title: string) => `© 2024–2027 ${title} · 保留所有权利`,
     footerAbout: '关于本站',
     footerPrivacy: '隐私政策',
     footerContact: '联系与收录',
@@ -64,20 +69,25 @@ export const UI_STRINGS = {
       count ? `Search ${count} AI tools, makers, or use cases…` : 'Search AI tools, makers, or use cases…',
     heroStats: (tools: number, sections: number, updated: string) =>
       `${tools} Curated Tools · ${sections} Categories · Updated ${updated}`,
-    themeTitle: 'Switch color theme (System / Light / Dark)',
+    themeTitle: 'Toggle light / dark theme',
     themeAria: 'Switch color theme',
     themeLabels: {
-      system: 'Theme: System (click for Light)',
       light: 'Theme: Light (click for Dark)',
-      dark: 'Theme: Dark (click for System)',
+      dark: 'Theme: Dark (click for Light)',
     },
     emptyTitle: 'No matching AI tools found',
-    emptyDesc: 'Try searching by product name, maker, or capability',
-    emptyReset: 'Clear search',
+    emptyDesc: 'Try searching by product name, maker, or clearing tag filters',
+    emptyReset: 'Reset filters',
+    tagFilterLabel: 'Filter by capability tag',
+    tagAll: 'All',
+    pinnedTitle: 'Pinned',
+    pinnedClear: 'Clear',
+    pinAddAria: (name: string) => `Pin ${name}`,
+    pinRemoveAria: (name: string) => `Unpin ${name}`,
     adAriaLabel: 'Sponsored advertisement',
     adBadge: 'Sponsored',
     footerNavLabel: 'Footer navigation',
-    footerRights: (title: string) => `© 2024–2026 ${title} (llmindex.link) · All rights reserved`,
+    footerRights: (title: string) => `© 2024–2027 ${title} · All rights reserved`,
     footerAbout: 'About',
     footerPrivacy: 'Privacy',
     footerContact: 'Contact & Submit',
@@ -85,3 +95,26 @@ export const UI_STRINGS = {
     itemListName: (title: string) => `${title} Curated AI Tools Directory`,
   },
 } as const;
+
+export const TAG_LABELS_EN: Record<string, string> = {
+  多模态: 'Multimodal',
+  联网搜索: 'Web Search',
+  深度思考: 'Reasoning',
+  深度研究: 'Deep Research',
+  智能体: 'Agents',
+  图像生成: 'Image Gen',
+  图片编辑: 'Image Edit',
+  视频生成: 'Video Gen',
+  音乐生成: 'Music Gen',
+  Desktop: 'Desktop',
+  CLI: 'CLI',
+  IDE: 'IDE',
+  Mobile: 'Mobile',
+};
+
+export function localizeTag(tag: string, locale: Locale): string {
+  if (locale === 'en') {
+    return TAG_LABELS_EN[tag] ?? tag;
+  }
+  return tag;
+}

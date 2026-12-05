@@ -6,7 +6,7 @@ import Header from './Header.astro';
 import ToolCard from './ToolCard.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getActiveCatalog } from '../lib/catalog';
-import { UI_STRINGS, localePath, type Locale } from '../lib/i18n';
+import { UI_STRINGS, localePath, localizeTag, type Locale } from '../lib/i18n';
 
 interface Props {
   locale: Locale;
@@ -15,7 +15,19 @@ interface Props {
 const { locale } = Astro.props;
 const t = UI_STRINGS[locale];
 const canonicalPath = localePath('/', locale);
-const { site, categories, totalActiveItems } = getActiveCatalog(locale);
+const { site, tags, categories, totalActiveItems } = getActiveCatalog(locale);
+
+const tagCounts = new Map<string, number>();
+for (const cat of categories) {
+  for (const item of cat.items) {
+    for (const tag of item.features) {
+      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+  }
+}
+const activeTags = tags
+  .filter((tag) => (tagCounts.get(tag) ?? 0) > 0)
+  .sort((a, b) => (tagCounts.get(b) ?? 0) - (tagCounts.get(a) ?? 0));
 
 const itemListLd = {
   '@context': 'https://schema.org',
@@ -46,7 +58,44 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
   <Header site={site} locale={locale} currentPath={canonicalPath} showSearch totalCount={totalActiveItems} />
   <CategoryNav categories={categories} locale={locale} />
 
-  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+  <main id="catalog-main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+    {
+      locale === 'zh' && (
+        <div
+          id="locale-banner"
+          hidden
+          role="region"
+          aria-label="Language suggestion"
+          class="mb-4 flex items-center justify-between gap-3 rounded-xl border border-sky-200/80 bg-sky-50/80 px-4 py-2.5 text-xs text-sky-900 dark:border-sky-900/70 dark:bg-sky-950/50 dark:text-sky-100"
+        >
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Viewing the Chinese directory.</span>
+            <a
+              id="locale-banner-switch"
+              href="/en/"
+              class="font-semibold underline decoration-sky-400 underline-offset-2 hover:text-sky-700 dark:hover:text-sky-200"
+            >
+              Switch to English →
+            </a>
+          </div>
+          <button
+            id="locale-banner-dismiss"
+            type="button"
+            aria-label="Dismiss language suggestion"
+            class="shrink-0 cursor-pointer rounded-md p-1 text-sky-700/70 transition-colors hover:bg-sky-100 hover:text-sky-950 dark:text-sky-300/70 dark:hover:bg-sky-900/60 dark:hover:text-sky-100"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M4.293 4.293a1 1 0 0 1 1.414 0L10 8.586l4.293-4.293a1 1 0 1 1 1.414 1.414L11.414 10l4.293 4.293a1 1 0 0 1-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L8.586 10 4.293 5.707a1 1 0 0 1 0-1.414Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+        </div>
+      )
+    }
+
     <!-- Value-Proposition Hero Banner (Concept A) -->
     <section
       aria-label={site.displayTitle}
@@ -72,24 +121,90 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
         class="tool-watermark pointer-events-none absolute -bottom-6 right-2 h-24 w-24 -rotate-12 select-none object-contain opacity-[0.09] sm:h-28 sm:w-28 dark:opacity-[0.13]"
       />
 
-      <div class="relative z-10 flex flex-col gap-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center rounded-md border border-neutral-200/80 bg-neutral-100/90 px-2 py-0.5 text-xs font-medium text-neutral-500 dark:border-neutral-700/80 dark:bg-neutral-800/90 dark:text-neutral-400">
-            llmindex.link
-          </span>
-          <div class="text-xs font-medium text-neutral-500 dark:text-neutral-400">
-            {t.heroStats(totalActiveItems, categories.length, latestMonth)}
-          </div>
-        </div>
-
+      <div class="relative z-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
         <h1 class="max-w-3xl text-lg font-semibold leading-snug tracking-tight text-neutral-900 sm:text-xl dark:text-neutral-100">
           {site.displaySubtitle}
         </h1>
+
+        <div class="shrink-0 self-end text-xs text-neutral-400 dark:text-neutral-500">
+          {t.heroStats(totalActiveItems, categories.length, latestMonth)}
+        </div>
       </div>
     </section>
 
     <!-- Ad slot 1: outside filter-controlled sections -->
     <AdSlot site={site} slotKey="topBanner" locale={locale} />
+
+    <!-- Capability Tag Filter Bar -->
+    {
+      activeTags.length > 0 && (
+        <div
+          id="tag-filter-bar"
+          role="group"
+          aria-label={t.tagFilterLabel}
+          class="no-scrollbar mb-6 flex items-center gap-1.5 overflow-x-auto pb-1"
+        >
+          <button
+            type="button"
+            data-tag-reset
+            aria-pressed="true"
+            class="tag-pill inline-flex shrink-0 cursor-pointer items-center rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-white"
+          >
+            {t.tagAll}
+          </button>
+          {activeTags.map((tag) => (
+            <button
+              type="button"
+              data-tag-filter={tag}
+              aria-pressed="false"
+              class="tag-pill inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:border-neutral-600 dark:hover:text-white"
+            >
+              <span>{localizeTag(tag, locale)}</span>
+              <span class="text-[10.5px] opacity-55">{tagCounts.get(tag)}</span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <!-- Local Pinned / Favorites Section (hydrated from localStorage) -->
+    <section
+      id="favorites-section"
+      hidden
+      aria-labelledby="heading-favorites"
+      class="mb-9 scroll-mt-32"
+    >
+      <div class="mb-3.5 flex items-baseline justify-between gap-2.5">
+        <div class="flex items-baseline gap-2.5">
+          <h2
+            id="heading-favorites"
+            class="flex items-center gap-1.5 text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-100"
+          >
+            <svg class="h-4 w-4 text-amber-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>{t.pinnedTitle}</span>
+          </h2>
+          <span
+            id="favorites-count"
+            class="text-xs font-medium text-neutral-400 dark:text-neutral-500"
+          >
+            0
+          </span>
+        </div>
+        <button
+          id="favorites-clear-btn"
+          type="button"
+          class="cursor-pointer text-xs text-neutral-400 transition-colors hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-200"
+        >
+          {t.pinnedClear}
+        </button>
+      </div>
+      <div
+        id="favorites-grid"
+        class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
+      ></div>
+    </section>
 
     <!-- Category Sections -->
     <div id="catalog-sections" class="space-y-9">
@@ -122,7 +237,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
                 class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
               >
                 {category.items.map((item) => (
-                  <ToolCard item={item} eager={catIdx === 0} />
+                  <ToolCard item={item} eager={catIdx === 0} locale={locale} />
                 ))}
               </div>
             </section>
@@ -167,6 +282,12 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
 </BaseLayout>
 
 <script>
+  const locale = document.documentElement.dataset.locale || 'zh';
+  const track = (eventName: string, params?: Record<string, unknown>) => {
+    const fn = (window as unknown as { __llmTrack?: (n: string, p?: Record<string, unknown>) => void }).__llmTrack;
+    if (typeof fn === 'function') fn(eventName, params);
+  };
+
   // Global capture-phase broken image handler
   document.addEventListener(
     'error',
@@ -179,16 +300,69 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
     true,
   );
 
+  // Non-intrusive English language banner for non-Chinese visitors on '/'
+  const localeBanner = document.getElementById('locale-banner');
+  const localeBannerSwitch = document.getElementById('locale-banner-switch');
+  const localeBannerDismiss = document.getElementById('locale-banner-dismiss');
+  const LOCALE_BANNER_KEY = 'llmindex_locale_banner_dismissed';
+  if (localeBanner && locale === 'zh') {
+    try {
+      const dismissed = localStorage.getItem(LOCALE_BANNER_KEY) === '1';
+      const langs = navigator.languages && navigator.languages.length > 0
+        ? navigator.languages
+        : [navigator.language || ''];
+      const primaryLang = (langs[0] || '').toLowerCase();
+      if (!dismissed && primaryLang && !primaryLang.startsWith('zh')) {
+        localeBanner.hidden = false;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    localeBannerSwitch?.addEventListener('click', () => {
+      track('locale_switch', { from_locale: 'zh', to_locale: 'en', source: 'banner' });
+    });
+    localeBannerDismiss?.addEventListener('click', () => {
+      localeBanner.hidden = true;
+      try {
+        localStorage.setItem(LOCALE_BANNER_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
+    });
+  }
+
+  const catalogMain = document.getElementById('catalog-main');
   const searchInput = document.getElementById('catalog-search') as HTMLInputElement | null;
   const emptyResetBtn = document.getElementById('empty-reset-btn') as HTMLButtonElement | null;
   const emptyState = document.getElementById('empty-state');
-  const sectionsRoot = document.getElementById('catalog-sections');
+  const tagFilterBar = document.getElementById('tag-filter-bar');
+  const tagResetBtn = document.querySelector<HTMLButtonElement>('[data-tag-reset]');
+  const tagButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tag-filter]'));
+  const favoritesSection = document.getElementById('favorites-section');
+  const favoritesGrid = document.getElementById('favorites-grid');
+  const favoritesCountEl = document.getElementById('favorites-count');
+  const favoritesClearBtn = document.getElementById('favorites-clear-btn');
+
+  const selectedTags = new Set<string>();
+  let searchTrackTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastTrackedSearch = '';
+
+  function syncTagButtons() {
+    const hasTags = selectedTags.size > 0;
+    tagResetBtn?.setAttribute('aria-pressed', String(!hasTags));
+    for (const btn of tagButtons) {
+      const tag = btn.dataset.tagFilter || '';
+      btn.setAttribute('aria-pressed', String(selectedTags.has(tag)));
+    }
+  }
 
   function syncUrl(query: string) {
     try {
       const url = new URL(window.location.href);
       if (query) url.searchParams.set('q', query);
       else url.searchParams.delete('q');
+      if (selectedTags.size > 0) url.searchParams.set('tag', Array.from(selectedTags).join(','));
+      else url.searchParams.delete('tag');
       const next = `${url.pathname}${url.search}${url.hash}`;
       window.history.replaceState(null, '', next);
     } catch {
@@ -196,12 +370,89 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
     }
   }
 
-  function applySearch(updateHistory = true) {
+  // Local Favorites (Pinned Tools)
+  const FAVORITES_KEY = 'llmindex_favorites';
+  const loadFavorites = (): string[] => {
+    try {
+      const raw = localStorage.getItem(FAVORITES_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+  let favoriteIds: string[] = loadFavorites();
+
+  const saveFavorites = () => {
+    try {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteIds));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  function syncFavoriteButtons() {
+    const favSet = new Set(favoriteIds);
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-fav-btn]');
+    for (const btn of buttons) {
+      const id = btn.dataset.favBtn || '';
+      const active = favSet.has(id);
+      btn.setAttribute('aria-pressed', String(active));
+      const label = active ? btn.dataset.removeLabel : btn.dataset.addLabel;
+      if (label) {
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      }
+    }
+  }
+
+  function renderFavorites() {
+    if (!favoritesSection || !favoritesGrid) return;
+    const inEditMode = document.body.classList.contains('dev-edit-mode');
+    const hasFilter = Boolean((searchInput?.value ?? '').trim()) || selectedTags.size > 0;
+    const canonicalById = new Map<string, HTMLElement>();
+    for (const card of document.querySelectorAll<HTMLElement>('[data-tool-card]:not([data-pinned-card])')) {
+      const id = card.dataset.id;
+      if (id) canonicalById.set(id, card);
+    }
+
+    // Prune stale IDs that no longer exist in active catalog
+    const validIds = favoriteIds.filter((id) => canonicalById.has(id));
+    if (validIds.length !== favoriteIds.length) {
+      favoriteIds = validIds;
+      saveFavorites();
+    }
+
+    favoritesGrid.innerHTML = '';
+    if (validIds.length === 0 || inEditMode || hasFilter) {
+      favoritesSection.hidden = true;
+      if (favoritesCountEl) favoritesCountEl.textContent = String(validIds.length);
+      syncFavoriteButtons();
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const id of validIds) {
+      const source = canonicalById.get(id);
+      if (!source) continue;
+      const clone = source.cloneNode(true) as HTMLElement;
+      clone.dataset.pinnedCard = 'true';
+      clone.hidden = false;
+      fragment.appendChild(clone);
+    }
+    favoritesGrid.appendChild(fragment);
+    if (favoritesCountEl) favoritesCountEl.textContent = String(validIds.length);
+    favoritesSection.hidden = false;
+    syncFavoriteButtons();
+  }
+
+  function applyFilters(updateHistory = true, scheduleSearchTrack = false) {
     const rawQuery = searchInput?.value ?? '';
     const query = rawQuery.trim().toLowerCase();
-    const hasFilter = query.length > 0;
+    const hasFilter = query.length > 0 || selectedTags.size > 0;
 
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-tool-card]:not([data-pinned-card])'));
     const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-category-section]'));
     const catLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-category-link]'));
 
@@ -210,7 +461,18 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
 
     for (const card of cards) {
       const hay = card.dataset.search || '';
-      const match = !query || hay.includes(query);
+      const queryMatch = !query || hay.includes(query);
+      let tagMatch = true;
+      if (selectedTags.size > 0) {
+        const cardTags = new Set((card.dataset.tags || '').split('|').filter(Boolean));
+        for (const t of selectedTags) {
+          if (!cardTags.has(t)) {
+            tagMatch = false;
+            break;
+          }
+        }
+      }
+      const match = queryMatch && tagMatch;
       card.hidden = !match;
       if (match) {
         matchedTotal++;
@@ -235,26 +497,146 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
     }
 
     if (emptyState) emptyState.hidden = inEditMode || matchedTotal > 0;
+    syncTagButtons();
+    renderFavorites();
     if (updateHistory) syncUrl(rawQuery.trim());
+
+    if (scheduleSearchTrack) {
+      if (searchTrackTimer) clearTimeout(searchTrackTimer);
+      if (query.length >= 2) {
+        searchTrackTimer = setTimeout(() => {
+          if (query !== lastTrackedSearch) {
+            lastTrackedSearch = query;
+            track('catalog_search', {
+              search_term: query.slice(0, 80),
+              result_count: matchedTotal,
+              locale,
+            });
+          }
+        }, 700);
+      }
+    }
   }
 
-  // Hydrate initial ?q= param
+  // Hydrate initial ?q= and ?tag= params
   try {
     const params = new URLSearchParams(window.location.search);
     const initialQ = params.get('q');
+    const initialTag = params.get('tag');
     if (initialQ && searchInput) {
       searchInput.value = initialQ;
-      applySearch(false);
+    }
+    if (initialTag) {
+      const validTagSet = new Set(tagButtons.map((b) => b.dataset.tagFilter || ''));
+      for (const raw of initialTag.split(',')) {
+        const t = raw.trim();
+        if (t && validTagSet.has(t)) selectedTags.add(t);
+      }
+    }
+    if (initialQ || selectedTags.size > 0) {
+      applyFilters(false, false);
+    } else {
+      renderFavorites();
     }
   } catch {
-    // ignore malformed URL params
+    renderFavorites();
   }
 
-  searchInput?.addEventListener('input', () => applySearch(true));
+  searchInput?.addEventListener('input', () => applyFilters(true, true));
   emptyResetBtn?.addEventListener('click', () => {
     if (searchInput) searchInput.value = '';
-    applySearch(true);
+    selectedTags.clear();
+    applyFilters(true, false);
     searchInput?.focus();
+  });
+
+  // Tag filter click delegation
+  tagFilterBar?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const resetBtn = target.closest<HTMLButtonElement>('[data-tag-reset]');
+    if (resetBtn) {
+      if (selectedTags.size > 0) {
+        selectedTags.clear();
+        applyFilters(true, false);
+        track('tag_filter', { tag: '__reset__', selected: false, active_count: 0, locale });
+      }
+      return;
+    }
+    const tagBtn = target.closest<HTMLButtonElement>('[data-tag-filter]');
+    if (!tagBtn) return;
+    const tag = tagBtn.dataset.tagFilter || '';
+    if (!tag) return;
+    const willSelect = !selectedTags.has(tag);
+    if (willSelect) selectedTags.add(tag);
+    else selectedTags.delete(tag);
+    applyFilters(true, false);
+    track('tag_filter', {
+      tag,
+      selected: willSelect,
+      active_count: selectedTags.size,
+      locale,
+    });
+  });
+
+  // Favorite toggle & outbound tool click tracking (delegated on catalog-main)
+  catalogMain?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const favBtn = target.closest<HTMLButtonElement>('[data-fav-btn]');
+    if (favBtn) {
+      e.preventDefault();
+      e.stopPropagation();
+      const id = favBtn.dataset.favBtn || '';
+      if (!id) return;
+      const idx = favoriteIds.indexOf(id);
+      const action = idx >= 0 ? 'remove' : 'add';
+      if (idx >= 0) favoriteIds.splice(idx, 1);
+      else favoriteIds.unshift(id);
+      saveFavorites();
+      renderFavorites();
+      track('favorite_toggle', {
+        tool_id: id,
+        action,
+        total_favorites: favoriteIds.length,
+        locale,
+      });
+      return;
+    }
+
+    const card = target.closest<HTMLAnchorElement>('[data-tool-card]');
+    if (card && !document.body.classList.contains('dev-edit-mode')) {
+      track('tool_click', {
+        tool_id: card.dataset.id || '',
+        tool_name: card.dataset.name || '',
+        category_id: card.dataset.category || '',
+        locale,
+        from_search: Boolean((searchInput?.value ?? '').trim()),
+        active_tags: selectedTags.size > 0 ? Array.from(selectedTags).join(',') : '',
+        is_pinned: card.dataset.pinnedCard === 'true',
+      });
+    }
+  });
+
+  favoritesClearBtn?.addEventListener('click', () => {
+    if (favoriteIds.length === 0) return;
+    favoriteIds = [];
+    saveFavorites();
+    renderFavorites();
+    track('favorite_toggle', {
+      tool_id: '__clear_all__',
+      action: 'clear',
+      total_favorites: 0,
+      locale,
+    });
+  });
+
+  // Category nav click tracking
+  document.getElementById('category-nav-list')?.addEventListener('click', (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('[data-category-link]');
+    if (!link) return;
+    track('category_nav_click', {
+      category_id: link.dataset.categoryLink || '',
+      locale,
+    });
   });
 
   // Cmd/Ctrl + K focuses search input
@@ -266,7 +648,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
     } else if (e.key === 'Escape' && document.activeElement === searchInput) {
       if (searchInput && searchInput.value) {
         searchInput.value = '';
-        applySearch(true);
+        applyFilters(true, false);
       } else {
         searchInput?.blur();
       }
@@ -296,7 +678,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
 
   // Floating hover tooltip (pointer-only, viewport-clamped, disabled in edit mode)
   const tooltipEl = document.getElementById('tool-tooltip');
-  if (tooltipEl && sectionsRoot) {
+  if (tooltipEl && catalogMain) {
     let showTimer: ReturnType<typeof setTimeout> | null = null;
     let activeCard: HTMLElement | null = null;
 
@@ -329,7 +711,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
       tooltipEl.setAttribute('aria-hidden', 'false');
     };
 
-    sectionsRoot.addEventListener(
+    catalogMain.addEventListener(
       'pointerover',
       (e) => {
         if ((e as PointerEvent).pointerType === 'touch') return;
@@ -344,7 +726,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
       true,
     );
 
-    sectionsRoot.addEventListener(
+    catalogMain.addEventListener(
       'pointerout',
       (e) => {
         if (!activeCard) return;

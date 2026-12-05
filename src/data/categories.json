@@ -1,7 +1,7 @@
 [
   {
     "id": "chat_assistant",
-    "name": "Chat",
+    "name": "AI 对话 · Chat",
     "nameEn": "Chat",
     "description": "支持日常问答、深度推理、联网查证与多模态理解的通用对话助手。",
     "descriptionEn": "General-purpose assistants for conversation, deep reasoning, web search, and multimodal tasks.",
@@ -9,7 +9,7 @@
   },
   {
     "id": "coding_assistant",
-    "name": "Agent",
+    "name": "编程代理 · Agent",
     "nameEn": "Agent",
     "description": "覆盖桌面、IDE、命令行与云端沙箱的编程代理及全栈开发工具。",
     "descriptionEn": "Coding agents and AI-native environments spanning desktop, IDE, CLI, and cloud sandboxes.",
@@ -25,7 +25,7 @@
   },
   {
     "id": "efficiency_suite",
-    "name": "Search",
+    "name": "AI 搜索 · Search",
     "nameEn": "Search",
     "description": "融合实时网页检索、信源引用与多轮追问的独立 AI 搜索与研究入口。",
     "descriptionEn": "Standalone AI search and synthesis engines featuring inline citations, follow-ups, and deep research.",
@@ -33,7 +33,7 @@
   },
   {
     "id": "academic_research",
-    "name": "Research",
+    "name": "学术研究 · Research",
     "nameEn": "Research",
     "description": "面向文献发现、引文脉络梳理、论文精读与综述写作的科研辅助平台。",
     "descriptionEn": "Academic workspaces for paper discovery, citation graphs, close reading, and literature synthesis.",
@@ -41,7 +41,7 @@
   },
   {
     "id": "leader_board",
-    "name": "Arena",
+    "name": "模型榜单 · Arena",
     "nameEn": "Arena",
     "description": "汇聚客观能力基准、匿名盲测对战与 API 推理性价比的公开评测榜单。",
     "descriptionEn": "Public benchmarks, blind head-to-head arenas, and API latency-versus-price leaderboards.",
@@ -49,7 +49,7 @@
   },
   {
     "id": "creative_studio",
-    "name": "Studio",
+    "name": "创意工坊 · Studio",
     "nameEn": "Studio",
     "description": "涵盖音乐编曲、可控视频分镜与视觉素材生成的 AI 多媒体创作工坊。",
     "descriptionEn": "Creative studios for music production, controllable video storyboarding, and visual generation.",
@@ -57,7 +57,7 @@
   },
   {
     "id": "visual_design",
-    "name": "Diagram",
+    "name": "绘图白板 · Diagram",
     "nameEn": "Diagram",
     "description": "适合绘制架构图、流程图、线框草图与团队白板协作的在线绘图工具。",
     "descriptionEn": "Online whiteboards and diagramming editors for system architectures, flowcharts, and wireframes.",
@@ -65,7 +65,7 @@
   },
   {
     "id": "browse_assistant",
-    "name": "Browser",
+    "name": "浏览插件 · Browser",
     "nameEn": "Browser",
     "description": "嵌入浏览器侧边栏的双语对照翻译、长文速读与划词问答扩展。",
     "descriptionEn": "Browser extensions and sidebars for bilingual translation, page summaries, and inline Q&A.",
@@ -73,7 +73,7 @@
   },
   {
     "id": "model_service",
-    "name": "API",
+    "name": "模型接口 · API",
     "nameEn": "API",
     "description": "面向开发者的模型开放接口、聚合路由网关与高吞吐云端推理平台。",
     "descriptionEn": "Developer API consoles, unified model gateways, and high-throughput cloud inference platforms.",

@@ -53,9 +53,38 @@
   @apply bg-neutral-900 text-white border-neutral-900 dark:bg-neutral-100 dark:text-neutral-900 dark:border-neutral-100;
 }
 
+/* Favorite / pinned star button */
+.fav-btn[aria-pressed="true"] {
+  opacity: 1 !important;
+  @apply text-amber-500 dark:text-amber-400;
+}
+.fav-btn[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* Hide interactive user widgets in dev inline edit mode */
+body.dev-edit-mode .fav-btn,
+body.dev-edit-mode #favorites-section,
+body.dev-edit-mode #locale-banner {
+  display: none !important;
+}
+
 /* Soft radial fade mask for background company logo watermark */
 .tool-watermark {
   mask-image: radial-gradient(circle at 72% 72%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.45) 62%, transparent 92%);
   -webkit-mask-image: radial-gradient(circle at 72% 72%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.45) 62%, transparent 92%);
   filter: saturate(1.1);
+}
+
+/* Smooth cross-fade theme switching via View Transitions API */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 240ms;
+  animation-timing-function: ease-in-out;
 }

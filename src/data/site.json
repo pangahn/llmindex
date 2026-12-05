@@ -39,7 +39,7 @@
     "source": "llmindex.link"
   },
   "adsense": {
-    "enabled": true,
+    "enabled": false,
     "clientId": "ca-pub-3595210486610911",
     "slots": {
       "topBanner": "",

@@ -69,6 +69,18 @@ export function canonicalizeSite(site: SiteConfig): SiteConfig {
       ga4Id: parsed.analytics.ga4Id,
       baiduId: parsed.analytics.baiduId,
     },
+    ...(parsed.kofi
+      ? {
+          kofi: {
+            enabled: parsed.kofi.enabled,
+            username: parsed.kofi.username,
+            buttonText: parsed.kofi.buttonText,
+            buttonTextEn: parsed.kofi.buttonTextEn,
+            backgroundColor: parsed.kofi.backgroundColor,
+            textColor: parsed.kofi.textColor,
+          },
+        }
+      : {}),
   };
   return result;
 }

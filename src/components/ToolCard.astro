@@ -1,12 +1,15 @@
 ---
 import type { ResolvedItem } from '../lib/catalog';
+import { UI_STRINGS, localizeTag, type Locale } from '../lib/i18n';
 
 interface Props {
   item: ResolvedItem;
   eager?: boolean;
+  locale?: Locale;
 }
 
-const { item, eager = false } = Astro.props;
+const { item, eager = false, locale = 'zh' } = Astro.props;
+const t = UI_STRINGS[locale];
 const searchIndex = [
   item.name,
   item.nameEn,
@@ -15,6 +18,7 @@ const searchIndex = [
   item.description,
   item.descriptionEn,
   ...item.features,
+  ...item.features.map((tag) => localizeTag(tag, 'en')),
 ]
   .filter(Boolean)
   .join(' ')
@@ -27,10 +31,12 @@ const searchIndex = [
   rel="noopener"
   data-tool-card
   data-id={item.id}
+  data-name={item.displayName}
   data-category={item.categoryId}
+  data-tags={item.features.join('|')}
   data-search={searchIndex}
   data-tooltip={item.displayDescription}
-  class="tool-card group relative flex items-center gap-3 overflow-hidden rounded-xl border border-neutral-200/85 bg-white px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-800/85 dark:bg-neutral-900/75 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:focus-visible:outline-neutral-100"
+  class="tool-card group relative flex items-start gap-3 overflow-hidden rounded-xl border border-neutral-200/85 bg-white px-3.5 py-3 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 sm:items-center dark:border-neutral-800/85 dark:bg-neutral-900/75 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:focus-visible:outline-neutral-100"
 >
   <!-- Background company logo watermark -->
   <img
@@ -64,12 +70,27 @@ const searchIndex = [
     </span>
   </div>
 
-  <div class="relative z-10 min-w-0 flex-1">
+  <div class="relative z-10 min-w-0 flex-1 pr-5">
     <h3 class="truncate text-[13.5px] font-semibold leading-snug text-neutral-900 group-hover:text-neutral-700 dark:text-neutral-100 dark:group-hover:text-white">
       {item.displayName}
     </h3>
-    <p class="mt-0.5 truncate text-[11.5px] leading-snug text-neutral-500 dark:text-neutral-400">
+    <p class="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-neutral-500 sm:line-clamp-1 dark:text-neutral-400">
       {item.displayDescription || item.displayCompany}
     </p>
   </div>
+
+  <button
+    type="button"
+    data-fav-btn={item.id}
+    data-add-label={t.pinAddAria(item.displayName)}
+    data-remove-label={t.pinRemoveAria(item.displayName)}
+    aria-label={t.pinAddAria(item.displayName)}
+    aria-pressed="false"
+    title={t.pinAddAria(item.displayName)}
+    class="fav-btn absolute right-1.5 top-1.5 z-20 inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-neutral-300 opacity-70 transition-all hover:bg-neutral-100 hover:text-amber-500 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 dark:text-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-amber-400"
+  >
+    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  </button>
 </a>

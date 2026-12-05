@@ -87,7 +87,7 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <!-- Inline anti-FOUC 3-state theme initializer -->
+    <!-- Inline anti-FOUC theme initializer (defaults to system, 2-state toggle) -->
     <script is:inline>
       (function () {
         try {
@@ -98,12 +98,11 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
             }
             localStorage.removeItem('darkmode');
           }
-          var pref = localStorage.getItem('theme') || 'system';
+          var saved = localStorage.getItem('theme');
           var isDark =
-            pref === 'dark' ||
-            (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
           document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.dataset.themePref = pref;
         } catch (e) {}
       })();
     </script>
@@ -124,6 +123,7 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
     {
       site.analytics.ga4Id && (
         <>
+          <link rel="preconnect" href="https://www.googletagmanager.com" />
           <script
             async
             src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4Id}`}
@@ -133,12 +133,23 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
             function gtag() {
               dataLayer.push(arguments);
             }
+            window.gtag = gtag;
             gtag('js', new Date());
             gtag('config', ga4Id);
           </script>
         </>
       )
     }
+
+    <script is:inline>
+      window.__llmTrack = function (eventName, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
+        } catch (e) {}
+      };
+    </script>
 
     {
       site.analytics.baiduId && (
