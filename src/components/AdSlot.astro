@@ -16,16 +16,13 @@ const shouldRender = Boolean(site.adsense.enabled && site.adsense.clientId && sl
 
 {
   shouldRender && (
-    <aside
-      aria-label={t.adAriaLabel}
-      class="my-6 flex min-h-[108px] flex-col items-center justify-center rounded-xl border border-neutral-200/70 bg-neutral-100/50 px-3 py-2 dark:border-neutral-800/70 dark:bg-neutral-900/40"
-    >
-      <span class="mb-1 self-end text-[10px] tracking-wider text-neutral-400 dark:text-neutral-500">
+    <aside aria-label={t.adAriaLabel} class="ad-slot w-full">
+      <span class="ad-slot-badge mb-1 hidden self-end text-[10px] tracking-wider text-neutral-400 dark:text-neutral-500">
         {t.adBadge}
       </span>
       <ins
         class="adsbygoogle block w-full"
-        style="display:block;min-height:90px"
+        style="display:block"
         data-ad-client={site.adsense.clientId}
         data-ad-slot={slotId}
         data-ad-format="auto"
@@ -37,3 +34,36 @@ const shouldRender = Boolean(site.adsense.enabled && site.adsense.clientId && sl
     </aside>
   )
 }
+
+<style>
+  .ad-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ad-slot:not(:has(ins[data-ad-status='filled'])) {
+    margin-block: 0 !important;
+  }
+
+  .ad-slot:has(ins[data-ad-status='filled']) {
+    margin-block: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(229 229 229 / 0.7);
+    background-color: rgb(245 245 245 / 0.5);
+    padding: 0.5rem 0.75rem;
+  }
+
+  :global(.dark) .ad-slot:has(ins[data-ad-status='filled']) {
+    border-color: rgb(38 38 38 / 0.7);
+    background-color: rgb(23 23 23 / 0.4);
+  }
+
+  .ad-slot:has(ins[data-ad-status='filled']) .ad-slot-badge {
+    display: block;
+  }
+
+  .ad-slot ins[data-ad-status='unfilled'] {
+    display: none !important;
+  }
+</style>

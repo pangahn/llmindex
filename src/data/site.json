@@ -33,14 +33,14 @@
   "author": "大模型导航",
   "authorEn": "LLM Index",
   "githubUrl": "https://github.com/pangahn/llmindex",
-  "contactEmail": "",
+  "contactEmail": "business@llmindex.link",
   "utm": {
     "enabled": true,
     "source": "llmindex.link"
   },
   "adsense": {
-    "enabled": false,
-    "clientId": "",
+    "enabled": true,
+    "clientId": "ca-pub-3595210486610911",
     "slots": {
       "topBanner": "",
       "midList": ""

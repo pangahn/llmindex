@@ -108,11 +108,14 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
 
     {
       loadAdSense && (
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.clientId}`}
-          crossorigin="anonymous"
-        />
+        <>
+          <meta name="google-adsense-account" content={site.adsense.clientId} />
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense.clientId}`}
+            crossorigin="anonymous"
+          />
+        </>
       )
     }
 
