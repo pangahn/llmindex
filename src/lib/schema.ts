@@ -21,11 +21,16 @@ export const IconFilenameSchema = z
 
 export const SiteConfigSchema = z.object({
   title: z.string().min(1),
+  titleEn: z.string().optional(),
   subtitle: z.string().min(1),
+  subtitleEn: z.string().optional(),
   description: z.string().min(1),
+  descriptionEn: z.string().optional(),
   keywords: z.array(z.string().min(1)),
+  keywordsEn: z.array(z.string().min(1)).optional(),
   siteUrl: z.url(),
   author: z.string().min(1),
+  authorEn: z.string().optional(),
   githubUrl: z.url(),
   contactEmail: z.string().default(''),
   utm: z.object({
@@ -53,7 +58,9 @@ export type TagsConfig = z.infer<typeof TagsSchema>;
 export const CategorySchema = z.object({
   id: CategoryIdSchema,
   name: z.string().min(1),
+  nameEn: z.string().optional(),
   description: z.string().min(1),
+  descriptionEn: z.string().optional(),
   status: StatusSchema,
 });
 export type Category = z.infer<typeof CategorySchema>;
@@ -64,8 +71,11 @@ export const ItemSchema = z.object({
   id: ItemIdSchema,
   categoryId: CategoryIdSchema,
   name: z.string().min(1),
+  nameEn: z.string().optional(),
   company: z.string().default(''),
+  companyEn: z.string().optional(),
   description: z.string().default(''),
+  descriptionEn: z.string().optional(),
   url: z
     .url('URL 格式不合法')
     .refine((u) => u.startsWith('http://') || u.startsWith('https://'), 'URL 必须以 http:// 或 https:// 开头'),

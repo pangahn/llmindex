@@ -1,12 +1,15 @@
 ---
 import type { SiteConfig } from '../lib/schema';
+import { UI_STRINGS, type Locale } from '../lib/i18n';
 
 interface Props {
   site: SiteConfig;
   slotKey: 'topBanner' | 'midList';
+  locale?: Locale;
 }
 
-const { site, slotKey } = Astro.props;
+const { site, slotKey, locale = 'zh' } = Astro.props;
+const t = UI_STRINGS[locale];
 const slotId = site.adsense.slots[slotKey];
 const shouldRender = Boolean(site.adsense.enabled && site.adsense.clientId && slotId);
 ---
@@ -14,11 +17,11 @@ const shouldRender = Boolean(site.adsense.enabled && site.adsense.clientId && sl
 {
   shouldRender && (
     <aside
-      aria-label="赞助广告"
+      aria-label={t.adAriaLabel}
       class="my-6 flex min-h-[108px] flex-col items-center justify-center rounded-xl border border-neutral-200/70 bg-neutral-100/50 px-3 py-2 dark:border-neutral-800/70 dark:bg-neutral-900/40"
     >
       <span class="mb-1 self-end text-[10px] tracking-wider text-neutral-400 dark:text-neutral-500">
-        广告
+        {t.adBadge}
       </span>
       <ins
         class="adsbygoogle block w-full"

@@ -1,27 +1,30 @@
 ---
-import type { SiteConfig } from '../lib/schema';
+import type { LocalizedSite } from '../lib/catalog';
+import { UI_STRINGS, localePath, type Locale } from '../lib/i18n';
 
 interface Props {
-  site: SiteConfig;
+  site: LocalizedSite;
+  locale?: Locale;
 }
 
-const { site } = Astro.props;
+const { site, locale = 'zh' } = Astro.props;
+const t = UI_STRINGS[locale];
 ---
 
 <footer class="mt-auto border-t border-neutral-200/80 bg-white/70 dark:border-neutral-800/80 dark:bg-neutral-950/70">
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-6 text-xs text-neutral-500 sm:flex-row sm:px-6 dark:text-neutral-400">
     <div>
-      &copy; 2024–2026 {site.title}（llmindex.link）. 保留所有权利.
+      {t.footerRights(site.displayTitle)}
     </div>
-    <nav aria-label="页脚导航" class="flex flex-wrap items-center gap-4">
-      <a href="/about" class="hover:text-neutral-900 dark:hover:text-neutral-100">关于本站</a>
-      <a href="/privacy" class="hover:text-neutral-900 dark:hover:text-neutral-100">隐私政策</a>
-      <a href="/contact" class="hover:text-neutral-900 dark:hover:text-neutral-100">联系与收录</a>
+    <nav aria-label={t.footerNavLabel} class="flex flex-wrap items-center gap-4">
+      <a href={localePath('/about', locale)} class="hover:text-neutral-900 dark:hover:text-neutral-100">{t.footerAbout}</a>
+      <a href={localePath('/privacy', locale)} class="hover:text-neutral-900 dark:hover:text-neutral-100">{t.footerPrivacy}</a>
+      <a href={localePath('/contact', locale)} class="hover:text-neutral-900 dark:hover:text-neutral-100">{t.footerContact}</a>
       <a
         href={site.githubUrl}
         target="_blank"
         rel="noopener"
-        aria-label="GitHub 仓库"
+        aria-label={t.githubAria}
         class="inline-flex items-center gap-1 hover:text-neutral-900 dark:hover:text-neutral-100"
       >
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

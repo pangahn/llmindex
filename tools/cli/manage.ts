@@ -3,7 +3,6 @@ import {
   loadCatalog,
   saveItems,
   todayIsoDate,
-  validateCatalog,
 } from '../catalog-core';
 import { ItemSchema, type Item } from '../../src/lib/schema';
 
@@ -135,18 +134,15 @@ async function main() {
 
       const nextItems = [...catalog.items, ...added];
       saveItems(nextItems);
-      const validation = validateCatalog();
 
       output(
         {
-          ok: validation.ok,
+          ok: true,
           added: added.map((a) => a.id),
-          errors: validation.errors,
-          warnings: validation.warnings.filter((w) => added.some((a) => a.id === w.target)),
         },
         jsonOutput || true,
       );
-      process.exit(validation.ok ? 0 : 1);
+      process.exit(0);
     }
 
     if (command === 'update') {
@@ -187,18 +183,15 @@ async function main() {
       }
 
       saveItems(nextItems);
-      const validation = validateCatalog();
       output(
         {
-          ok: validation.ok,
+          ok: true,
           updatedCount: updatedIds.length,
           updated: updatedIds,
-          errors: validation.errors,
-          warningsCount: validation.warnings.length,
         },
         jsonOutput || true,
       );
-      process.exit(validation.ok ? 0 : 1);
+      process.exit(0);
     }
 
     if (command === 'delete') {

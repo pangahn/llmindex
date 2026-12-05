@@ -1,0 +1,130 @@
+---
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getActiveCatalog } from '../lib/catalog';
+import { localePath, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const canonicalPath = localePath('/about', locale);
+const { site, categories, totalActiveItems } = getActiveCatalog(locale);
+---
+
+<BaseLayout
+  site={site}
+  locale={locale}
+  title={isEn ? 'About' : '关于本站'}
+  description={
+    isEn
+      ? `Learn what ${site.displayTitle} curates, how tools are selected, and how the directory stays up to date.`
+      : `了解${site.displayTitle}的建立初衷、收录准则与日常维护机制。`
+  }
+  canonicalPath={canonicalPath}
+>
+  <Header site={site} locale={locale} currentPath={canonicalPath} />
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+    {
+      isEn ? (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              About {site.displayTitle}
+            </h1>
+            <p class="mt-2 text-neutral-500 dark:text-neutral-400">
+              A clean, continuously maintained index of frontier LLMs and AI tools (llmindex.link)
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Why This Exists</h2>
+            <p>
+              New AI models and products launch every week, while search results are frequently cluttered with ad-heavy wrappers and unofficial mirrors.
+              <strong>{site.displayTitle}</strong> keeps a calm, practical bookmark list of{' '}
+              {totalActiveItems} curated tools across {categories.length} core workflows — conversational AI, coding agents, web search, academic research, model benchmarks, and creative studios — so you can reach the right official product in one click.
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Curation Principles</h2>
+            <ul class="list-disc space-y-1.5 pl-5">
+              <li><strong>Official Links Only</strong>: Every card points straight to the official product, documentation, or open-source repository — never unofficial mirrors or wrapper sites.</li>
+              <li><strong>Workflow-Driven</strong>: We organize tools by real-world tasks rather than buzzwords, prioritizing quality and day-to-day utility over sheer volume.</li>
+              <li><strong>Plain, Objective Copy</strong>: Summaries focus on what a tool actually does and where it fits best, free of exaggerated marketing claims.</li>
+              <li><strong>Actively Maintained</strong>: New releases are added regularly, while discontinued or broken services are archived to keep every link dependable.</li>
+            </ul>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Disclaimer</h2>
+            <p>
+              {site.displayTitle} is an independent directory providing outbound links and concise summaries for reference only, with no affiliation or endorsement implied. Product availability, pricing, and data practices are governed by each respective provider's terms and policies.
+            </p>
+          </section>
+
+          <div class="pt-2">
+            <a
+              href={localePath('/', locale)}
+              class="inline-flex items-center gap-1 text-sm font-medium text-neutral-900 underline underline-offset-4 hover:opacity-80 dark:text-neutral-100"
+            >
+              ← Back to Directory
+            </a>
+          </div>
+        </article>
+      ) : (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              关于{site.displayTitle}
+            </h1>
+            <p class="mt-2 text-neutral-500 dark:text-neutral-400">
+              干净、克制、持续更新的大模型与 AI 工具索引（llmindex.link）
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">建立初衷</h2>
+            <p>
+              大模型与生成式 AI 产品迭代迅速，而在日常搜索时，官方入口往往被广告、镜像站或套壳页面淹没。
+              <strong>{site.displayTitle}</strong> 希望维护一份清爽可靠的常用工具书签：目前围绕通用对话、编程代理、联网搜索、学术研究、模型评测与多媒体创作
+              {categories.length} 大核心场景，精选收录 {totalActiveItems} 款代表性产品，让你无需反复甄别即可直达官网。
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">收录准则</h2>
+            <ul class="list-disc space-y-1.5 pl-5">
+              <li><strong>官方直达</strong>：仅指向产品官方网站、开发者文档或开源仓库，拒绝来路不明的中转页与套壳站点。</li>
+              <li><strong>重质轻量</strong>：按真实工作流挑选成熟好用的代表性产品，不盲目堆砌数量，减少选型干扰。</li>
+              <li><strong>平实客观</strong>：简介直接说明核心能力与适用场景，不使用夸张的营销话术。</li>
+              <li><strong>持续焕新</strong>：跟进前沿工具形态变化，定期巡检链接可用性并归档停服产品。</li>
+            </ul>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">免责声明</h2>
+            <p>
+              本站为独立维护的公开网址导航，仅提供工具信息整理与外部链接跳转，与所收录产品不存在隶属或商业担保关系。使用第三方服务前，请以对应官方页面的服务条款、计费说明及隐私政策为准。
+            </p>
+          </section>
+
+          <div class="pt-2">
+            <a
+              href={localePath('/', locale)}
+              class="inline-flex items-center gap-1 text-sm font-medium text-neutral-900 underline underline-offset-4 hover:opacity-80 dark:text-neutral-100"
+            >
+              ← 返回导航首页
+            </a>
+          </div>
+        </article>
+      )
+    }
+  </main>
+
+  <Footer site={site} locale={locale} />
+</BaseLayout>

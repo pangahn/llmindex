@@ -1,0 +1,156 @@
+---
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../lib/catalog';
+import { localePath, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const canonicalPath = localePath('/privacy', locale);
+const site = getSiteConfig(locale);
+---
+
+<BaseLayout
+  site={site}
+  locale={locale}
+  title={isEn ? 'Privacy Policy' : '隐私政策'}
+  description={
+    isEn
+      ? `How ${site.displayTitle} handles local browser preferences, anonymous analytics, cookies, and outbound links.`
+      : `了解${site.displayTitle}对本地偏好存储、匿名访问统计、Cookie 与第三方外链的数据处理说明。`
+  }
+  canonicalPath={canonicalPath}
+>
+  <Header site={site} locale={locale} currentPath={canonicalPath} />
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+    {
+      isEn ? (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              Privacy Policy
+            </h1>
+            <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+              Last updated: December 2026
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">1. What We Store Locally</h2>
+            <p>
+              <strong>{site.displayTitle}</strong> is a static website with no user accounts, sign-ups, or forms. We never ask for or collect personal identifiers such as your name, email address, phone number, or passwords.
+              To remember your chosen color theme (System, Light, or Dark), a single preference key is saved locally in your browser's <code>localStorage</code>.
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">2. Cookies & Traffic Analytics</h2>
+            <p>
+              To understand overall readership and improve site performance, we may use <strong>Google Analytics (GA4)</strong> and <strong>Baidu Analytics</strong> to measure aggregated, non-identifying metrics such as page views, device categories, and referring sources. You can block or clear analytics cookies anytime through your browser settings or content blockers.
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">3. Advertising (Google AdSense)</h2>
+            <p>
+              We may display minimal ads through <strong>Google AdSense</strong> to help cover domain and hosting expenses. Google and its partners may use cookies to show relevant ads based on prior visits. You can manage or opt out of personalized advertising in{' '}
+              <a href="https://adssettings.google.com/" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                Google Ads Settings
+              </a>{' '}
+              or read{' '}
+              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                Google's Advertising &amp; Privacy Policies
+              </a>
+              .
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">4. Third-Party Websites</h2>
+            <p>
+              Clicking a tool card opens the respective provider's external website in a new tab. Once you leave <code>llmindex.link</code>, your browsing and data are governed solely by that third party's own privacy policy and terms of service.
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">5. Questions & Contact</h2>
+            <p>
+              If you have any questions regarding this policy, please get in touch via our{' '}
+              <a href={localePath('/contact', locale)} class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                Contact &amp; Submit page
+              </a>
+              .
+            </p>
+          </section>
+        </article>
+      ) : (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              隐私政策
+            </h1>
+            <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+              最后更新：2026 年 12 月
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">1. 本地偏好与个人信息</h2>
+            <p>
+              <strong>{site.displayTitle}</strong> 为纯静态导航站点，不设账号注册或登录体系，也不会收集您的姓名、邮箱、手机号或密码等个人身份信息。
+              为记住您的外观模式选择（跟随系统 / 浅色 / 深色），本站仅在您浏览器的本地 <code>localStorage</code> 中保存一项主题配置。
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">2. Cookie 与匿名访问统计</h2>
+            <p>
+              为了解整体访问趋势并优化加载体验，本站可能接入 <strong>Google Analytics（GA4）</strong> 与 <strong>百度统计</strong>，用于统计匿名的聚合数据（如页面浏览量、终端类型、引荐来源与大致地域分布）。统计服务可能会在浏览器中写入 Cookie，您可随时在浏览器隐私设置中禁用或清理。
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">3. 广告服务（Google AdSense）</h2>
+            <p>
+              本站可能通过 <strong>Google AdSense</strong> 展示少量广告，以分担域名及基础运维开支。Google 及其合作方可能借助 Cookie 投放相关度更高的广告；您可前往{' '}
+              <a href="https://adssettings.google.com/" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                Google 广告设置
+              </a>{' '}
+              管理或关闭个性化广告，或参阅{' '}
+              <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                Google 广告与隐私权政策
+              </a>
+              。
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">4. 第三方外链跳转</h2>
+            <p>
+              点击本站收录卡片将在新标签页打开对应 AI 产品的官方网站。离开 <code>llmindex.link</code> 后，您的使用行为及信息安全受目标网站自身的服务条款与隐私政策约束。
+            </p>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">5. 联系方式</h2>
+            <p>
+              如对上述隐私说明有任何疑问，欢迎前往{' '}
+              <a href={localePath('/contact', locale)} class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+                联系与收录页面
+              </a>{' '}
+              向我们反馈。
+            </p>
+          </section>
+        </article>
+      )
+    }
+  </main>
+
+  <Footer site={site} locale={locale} />
+</BaseLayout>

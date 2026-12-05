@@ -1,0 +1,145 @@
+---
+import Footer from './Footer.astro';
+import Header from './Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../lib/catalog';
+import { localePath, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const canonicalPath = localePath('/contact', locale);
+const site = getSiteConfig(locale);
+const issueUrl = `${site.githubUrl.replace(/\/$/, '')}/issues/new`;
+---
+
+<BaseLayout
+  site={site}
+  locale={locale}
+  title={isEn ? 'Contact & Submit' : '联系与收录'}
+  description={
+    isEn
+      ? `Recommend an AI tool, report a broken link, or request a listing update on ${site.displayTitle}.`
+      : `向${site.displayTitle}推荐值得收录的 AI 工具、反馈失效链接或申请更新品牌信息。`
+  }
+  canonicalPath={canonicalPath}
+>
+  <Header site={site} locale={locale} currentPath={canonicalPath} />
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+    {
+      isEn ? (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              Contact &amp; Submit a Tool
+            </h1>
+            <p class="mt-2 text-neutral-500 dark:text-neutral-400">
+              Suggest a standout AI product, report a dead link, or share feedback
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Submit or Report via GitHub</h2>
+            <p>
+              Our directory data is maintained openly on GitHub. To nominate a new tool, fix outdated details, or flag a broken URL, simply open an Issue — we review submissions regularly.
+            </p>
+            <div class="rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
+              <div class="font-medium text-neutral-900 dark:text-neutral-100">Helpful details to include:</div>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-neutral-600 dark:text-neutral-400">
+                <li>Product name and maker / company</li>
+                <li>Clean official HTTPS URL (no affiliate or tracking links)</li>
+                <li>Target category and a concise one-line description of what it does</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={issueUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-neutral-100 dark:text-neutral-900"
+                >
+                  Open a GitHub Issue
+                </a>
+                {
+                  site.contactEmail && (
+                    <a
+                      href={`mailto:${site.contactEmail}`}
+                      class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-medium text-neutral-800 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                    >
+                      Email: {site.contactEmail}
+                    </a>
+                  )
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">Listing Updates &amp; Removal</h2>
+            <p>
+              If you are part of an official product team and would like to refresh your name, icon, description, or request removal from the directory, reach out through the channel above and we will take care of it promptly.
+            </p>
+          </section>
+        </article>
+      ) : (
+        <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+          <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+            <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              联系与提交收录
+            </h1>
+            <p class="mt-2 text-neutral-500 dark:text-neutral-400">
+              欢迎推荐好用的 AI 工具、反馈失效链接或提出改进建议
+            </p>
+          </header>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">推荐工具 / 反馈问题</h2>
+            <p>
+              本站目录数据开源托管于 GitHub。无论你想推荐尚未收录的代表性工具、修正产品信息，还是反馈无法访问的链接，都可以通过提交 Issue 告知我们，维护者会定期核实并更新。
+            </p>
+            <div class="rounded-xl border border-neutral-200 bg-white p-5 dark:border-neutral-800 dark:bg-neutral-900">
+              <div class="font-medium text-neutral-900 dark:text-neutral-100">推荐新工具时建议附上：</div>
+              <ul class="mt-2 list-disc space-y-1 pl-5 text-neutral-600 dark:text-neutral-400">
+                <li>产品名称与所属团队 / 厂商</li>
+                <li>干净的官方 HTTPS 地址（不含推广或返利参数）</li>
+                <li>建议归入的场景分类，以及一句话说明它的核心用途</li>
+              </ul>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a
+                  href={issueUrl}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-90 dark:bg-neutral-100 dark:text-neutral-900"
+                >
+                  前往 GitHub 提交 Issue
+                </a>
+                {
+                  site.contactEmail && (
+                    <a
+                      href={`mailto:${site.contactEmail}`}
+                      class="inline-flex items-center rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-medium text-neutral-800 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+                    >
+                      邮件联系：{site.contactEmail}
+                    </a>
+                  )
+                }
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-3">
+            <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">官方信息更新与下架申请</h2>
+            <p>
+              如果您是已收录产品的官方成员，需要更新品牌名称、图标、功能简介，或希望移除对应词条，请通过上方渠道留言说明，核实后我们会第一时间跟进处理。
+            </p>
+          </section>
+        </article>
+      )
+    }
+  </main>
+
+  <Footer site={site} locale={locale} />
+</BaseLayout>

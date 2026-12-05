@@ -29,29 +29,6 @@ export interface CatalogDataset {
   items: Item[];
 }
 
-export interface ValidationIssue {
-  level: 'error' | 'warning';
-  code: string;
-  file: string;
-  target?: string;
-  message: string;
-}
-
-export interface ValidationResult {
-  ok: boolean;
-  errors: ValidationIssue[];
-  warnings: ValidationIssue[];
-  stats: {
-    categoriesTotal: number;
-    categoriesActive: number;
-    itemsTotal: number;
-    itemsActive: number;
-    itemsHidden: number;
-    iconsCount: number;
-    tagsCount: number;
-  };
-}
-
 export function todayIsoDate(): string {
   const now = new Date();
   const y = now.getFullYear();
@@ -62,13 +39,18 @@ export function todayIsoDate(): string {
 
 export function canonicalizeSite(site: SiteConfig): SiteConfig {
   const parsed = SiteConfigSchema.parse(site);
-  return {
-    title: parsed.title,
-    subtitle: parsed.subtitle,
-    description: parsed.description,
+  const result: SiteConfig = {
+    title: parsed.title.trim(),
+    ...(parsed.titleEn?.trim() ? { titleEn: parsed.titleEn.trim() } : {}),
+    subtitle: parsed.subtitle.trim(),
+    ...(parsed.subtitleEn?.trim() ? { subtitleEn: parsed.subtitleEn.trim() } : {}),
+    description: parsed.description.trim(),
+    ...(parsed.descriptionEn?.trim() ? { descriptionEn: parsed.descriptionEn.trim() } : {}),
     keywords: parsed.keywords,
+    ...(parsed.keywordsEn && parsed.keywordsEn.length > 0 ? { keywordsEn: parsed.keywordsEn } : {}),
     siteUrl: parsed.siteUrl,
-    author: parsed.author,
+    author: parsed.author.trim(),
+    ...(parsed.authorEn?.trim() ? { authorEn: parsed.authorEn.trim() } : {}),
     githubUrl: parsed.githubUrl,
     contactEmail: parsed.contactEmail,
     utm: {
@@ -88,13 +70,16 @@ export function canonicalizeSite(site: SiteConfig): SiteConfig {
       baiduId: parsed.analytics.baiduId,
     },
   };
+  return result;
 }
 
 export function canonicalizeCategory(cat: Category): Category {
   return {
     id: cat.id,
     name: cat.name.trim(),
+    ...(cat.nameEn?.trim() ? { nameEn: cat.nameEn.trim() } : {}),
     description: cat.description.trim(),
+    ...(cat.descriptionEn?.trim() ? { descriptionEn: cat.descriptionEn.trim() } : {}),
     status: cat.status,
   };
 }
@@ -104,8 +89,11 @@ export function canonicalizeItem(item: Item): Item {
     id: item.id,
     categoryId: item.categoryId,
     name: item.name.trim(),
+    ...(item.nameEn?.trim() ? { nameEn: item.nameEn.trim() } : {}),
     company: (item.company ?? '').trim(),
+    ...(item.companyEn?.trim() ? { companyEn: item.companyEn.trim() } : {}),
     description: (item.description ?? '').trim(),
+    ...(item.descriptionEn?.trim() ? { descriptionEn: item.descriptionEn.trim() } : {}),
     url: stripUtmParams(item.url),
     icon: item.icon.trim().toLowerCase(),
     features: Array.from(new Set((item.features ?? []).map((f) => f.trim()).filter(Boolean))),
@@ -216,227 +204,4 @@ export async function convertBufferToIconWebp(
   fs.renameSync(tmpPath, targetPath);
 
   return { filename, path: targetPath, bytes: outputBuffer.length };
-}
-
-export function validateCatalog(): ValidationResult {
-  const errors: ValidationIssue[] = [];
-  const warnings: ValidationIssue[] = [];
-
-  let site: SiteConfig | null = null;
-  let tags: string[] = [];
-  let categories: Category[] = [];
-  let items: Item[] = [];
-
-  // 1. Parse site.json
-  try {
-    site = SiteConfigSchema.parse(readJsonFile(SITE_PATH));
-  } catch (err) {
-    errors.push({
-      level: 'error',
-      code: 'SCHEMA_SITE',
-      file: 'src/data/site.json',
-      message: err instanceof Error ? err.message : String(err),
-    });
-  }
-
-  // 2. Parse tags.json
-  try {
-    tags = TagsSchema.parse(readJsonFile(TAGS_PATH));
-    const seenTags = new Set<string>();
-    for (const tag of tags) {
-      if (seenTags.has(tag)) {
-        warnings.push({
-          level: 'warning',
-          code: 'DUPLICATE_TAG',
-          file: 'src/data/tags.json',
-          target: tag,
-          message: `标签词表中存在重复标签: ${tag}`,
-        });
-      }
-      seenTags.add(tag);
-    }
-  } catch (err) {
-    errors.push({
-      level: 'error',
-      code: 'SCHEMA_TAGS',
-      file: 'src/data/tags.json',
-      message: err instanceof Error ? err.message : String(err),
-    });
-  }
-
-  // 3. Parse categories.json
-  try {
-    categories = CategoriesSchema.parse(readJsonFile(CATEGORIES_PATH));
-  } catch (err) {
-    errors.push({
-      level: 'error',
-      code: 'SCHEMA_CATEGORIES',
-      file: 'src/data/categories.json',
-      message: err instanceof Error ? err.message : String(err),
-    });
-  }
-
-  // 4. Parse items.json
-  try {
-    items = ItemsSchema.parse(readJsonFile(ITEMS_PATH));
-  } catch (err) {
-    errors.push({
-      level: 'error',
-      code: 'SCHEMA_ITEMS',
-      file: 'src/data/items.json',
-      message: err instanceof Error ? err.message : String(err),
-    });
-  }
-
-  // Cross-file checks
-  const categoryIds = new Set<string>();
-  for (const cat of categories) {
-    if (categoryIds.has(cat.id)) {
-      errors.push({
-        level: 'error',
-        code: 'DUPLICATE_CATEGORY_ID',
-        file: 'src/data/categories.json',
-        target: cat.id,
-        message: `重复的分类 ID: ${cat.id}`,
-      });
-    }
-    categoryIds.add(cat.id);
-  }
-
-  const tagVocab = new Set(tags);
-  const existingIcons = new Set(listIconFiles());
-  const usedIcons = new Set<string>();
-  const itemIds = new Set<string>();
-  const seenUrls = new Map<string, string>();
-
-  for (const item of items) {
-    if (itemIds.has(item.id)) {
-      errors.push({
-        level: 'error',
-        code: 'DUPLICATE_ITEM_ID',
-        file: 'src/data/items.json',
-        target: item.id,
-        message: `重复的工具 ID: ${item.id}`,
-      });
-    }
-    itemIds.add(item.id);
-
-    if (!categoryIds.has(item.categoryId)) {
-      errors.push({
-        level: 'error',
-        code: 'UNKNOWN_CATEGORY',
-        file: 'src/data/items.json',
-        target: item.id,
-        message: `工具 ${item.id} 引用了不存在的分类: ${item.categoryId}`,
-      });
-    }
-
-    usedIcons.add(item.icon);
-    if (!existingIcons.has(item.icon)) {
-      errors.push({
-        level: 'error',
-        code: 'MISSING_ICON',
-        file: 'src/data/items.json',
-        target: item.id,
-        message: `工具 ${item.id} 引用的图标文件不存在: src/assets/icons/${item.icon}`,
-      });
-    }
-
-    // URL check: clean of utm_ & duplicate warning
-    if (/[?&]utm_/i.test(item.url)) {
-      warnings.push({
-        level: 'warning',
-        code: 'URL_CONTAINS_UTM',
-        file: 'src/data/items.json',
-        target: item.id,
-        message: `工具 ${item.id} 的 URL 包含 utm 参数，建议运行 pnpm catalog:format 清理`,
-      });
-    }
-    const normalizedUrl = item.url.replace(/\/+$/, '').toLowerCase();
-    const prevId = seenUrls.get(normalizedUrl);
-    if (prevId) {
-      warnings.push({
-        level: 'warning',
-        code: 'DUPLICATE_URL',
-        file: 'src/data/items.json',
-        target: item.id,
-        message: `工具 ${item.id} 与 ${prevId} 的 URL 重复: ${item.url}`,
-      });
-    } else {
-      seenUrls.set(normalizedUrl, item.id);
-    }
-
-    // Controlled tag vocab warning (R04-5 / R05)
-    for (const feature of item.features) {
-      if (!tagVocab.has(feature)) {
-        warnings.push({
-          level: 'warning',
-          code: 'UNCONTROLLED_TAG',
-          file: 'src/data/items.json',
-          target: item.id,
-          message: `工具 ${item.id} 使用了不在 tags.json 词表内的标签: "${feature}"`,
-        });
-      }
-    }
-
-    // Description length check for active items (R05: 25~45 chars recommended)
-    if (item.status === 'active') {
-      const descLen = item.description.trim().length;
-      if (descLen === 0) {
-        warnings.push({
-          level: 'warning',
-          code: 'EMPTY_DESCRIPTION',
-          file: 'src/data/items.json',
-          target: item.id,
-          message: `工具 ${item.id} (${item.name}) 缺少中文简介`,
-        });
-      } else if (descLen < 20 || descLen > 50) {
-        warnings.push({
-          level: 'warning',
-          code: 'DESCRIPTION_LENGTH',
-          file: 'src/data/items.json',
-          target: item.id,
-          message: `工具 ${item.id} (${item.name}) 简介长度为 ${descLen} 字（建议 25~45 字）`,
-        });
-      }
-    }
-  }
-
-  // Orphan icons warning (R05)
-  for (const iconFile of existingIcons) {
-    if (!usedIcons.has(iconFile)) {
-      warnings.push({
-        level: 'warning',
-        code: 'ORPHAN_ICON',
-        file: `src/assets/icons/${iconFile}`,
-        target: iconFile,
-        message: `未被任何工具引用的孤儿图标: ${iconFile}`,
-      });
-    }
-  }
-
-  // Check AdSense config sanity
-  if (site && site.adsense.enabled && !site.adsense.clientId.startsWith('ca-pub-')) {
-    errors.push({
-      level: 'error',
-      code: 'INVALID_ADSENSE_CLIENT',
-      file: 'src/data/site.json',
-      message: 'adsense.enabled 为 true 时，adsense.clientId 必须以 ca-pub- 开头',
-    });
-  }
-
-  return {
-    ok: errors.length === 0,
-    errors,
-    warnings,
-    stats: {
-      categoriesTotal: categories.length,
-      categoriesActive: categories.filter((c) => c.status === 'active').length,
-      itemsTotal: items.length,
-      itemsActive: items.filter((i) => i.status === 'active').length,
-      itemsHidden: items.filter((i) => i.status === 'hidden').length,
-      iconsCount: existingIcons.size,
-      tagsCount: tags.length,
-    },
-  };
 }

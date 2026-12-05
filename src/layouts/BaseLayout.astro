@@ -1,9 +1,11 @@
 ---
 import '../styles/global.css';
-import type { SiteConfig } from '../lib/schema';
+import type { LocalizedSite } from '../lib/catalog';
+import { UI_STRINGS, switchLocalePath, type Locale } from '../lib/i18n';
 
 interface Props {
-  site: SiteConfig;
+  site: LocalizedSite;
+  locale?: Locale;
   title?: string;
   description?: string;
   canonicalPath?: string;
@@ -12,23 +14,27 @@ interface Props {
 
 const {
   site,
+  locale = 'zh',
   title,
-  description = site.description,
+  description = site.displayDescription,
   canonicalPath = '/',
   jsonLd,
 } = Astro.props;
 
-const pageTitle = title ? `${title} - ${site.title}` : `${site.title} - ${site.subtitle}`;
+const t = UI_STRINGS[locale];
+const pageTitle = title ? `${title} - ${site.displayTitle}` : `${site.displayTitle} - ${site.displaySubtitle}`;
 const canonicalUrl = new URL(canonicalPath, site.siteUrl).toString();
+const zhAlternateUrl = new URL(switchLocalePath(canonicalPath, 'zh'), site.siteUrl).toString();
+const enAlternateUrl = new URL(switchLocalePath(canonicalPath, 'en'), site.siteUrl).toString();
 const ogImageUrl = new URL('/og-image.png', site.siteUrl).toString();
 
 const baseWebsiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: site.title,
-  url: site.siteUrl,
-  description: site.description,
-  inLanguage: 'zh-CN',
+  name: site.displayTitle,
+  url: canonicalUrl,
+  description: site.displayDescription,
+  inLanguage: t.langTag,
 };
 
 const structuredData = jsonLd
@@ -41,7 +47,7 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={t.langTag} data-locale={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -49,9 +55,12 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={site.keywords.join(', ')} />
-    <meta name="author" content={site.author} />
+    <meta name="keywords" content={site.displayKeywords.join(', ')} />
+    <meta name="author" content={site.displayAuthor} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
+    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhAlternateUrl} />
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -60,8 +69,8 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:site_name" content={site.title} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:site_name" content={site.displayTitle} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -76,7 +85,7 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <!-- R10-3: Inline anti-FOUC 3-state theme initializer + legacy darkmode migration -->
+    <!-- Inline anti-FOUC 3-state theme initializer -->
     <script is:inline>
       (function () {
         try {

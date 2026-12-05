@@ -2,6 +2,7 @@ import categoriesRaw from '../data/categories.json';
 import itemsRaw from '../data/items.json';
 import siteRaw from '../data/site.json';
 import tagsRaw from '../data/tags.json';
+import type { Locale } from './i18n';
 import {
   CategoriesSchema,
   ItemsSchema,
@@ -28,54 +29,148 @@ for (const [assetPath, resolvedUrl] of Object.entries(iconModules)) {
   }
 }
 
+export interface LocalizedSite extends SiteConfig {
+  displayTitle: string;
+  displaySubtitle: string;
+  displayDescription: string;
+  displayKeywords: string[];
+  displayAuthor: string;
+}
+
 export interface ResolvedItem extends Item {
+  displayName: string;
+  displayCompany: string;
+  displayDescription: string;
   iconUrl: string;
+  watermarkIconUrl: string;
   outboundUrl: string;
   initial: string;
 }
 
 export interface ResolvedCategory extends Category {
+  displayName: string;
+  displayDescription: string;
   items: ResolvedItem[];
 }
 
 export interface ActiveCatalog {
-  site: SiteConfig;
+  site: LocalizedSite;
   tags: string[];
   categories: ResolvedCategory[];
   totalActiveItems: number;
 }
 
-export function getSiteConfig(): SiteConfig {
-  return SiteConfigSchema.parse(siteRaw);
+export function getSiteConfig(locale: Locale = 'zh'): LocalizedSite {
+  const raw = SiteConfigSchema.parse(siteRaw);
+  const isEn = locale === 'en';
+  return {
+    ...raw,
+    displayTitle: isEn && raw.titleEn ? raw.titleEn : raw.title,
+    displaySubtitle: isEn && raw.subtitleEn ? raw.subtitleEn : raw.subtitle,
+    displayDescription: isEn && raw.descriptionEn ? raw.descriptionEn : raw.description,
+    displayKeywords: isEn && raw.keywordsEn && raw.keywordsEn.length > 0 ? raw.keywordsEn : raw.keywords,
+    displayAuthor: isEn && raw.authorEn ? raw.authorEn : raw.author,
+  };
 }
 
 export function getTagVocabulary(): string[] {
   return TagsSchema.parse(tagsRaw);
 }
 
+const COMPANY_LOGO_MAP: Record<string, string> = {
+  anthropic: 'anthropic.webp',
+  openai: 'openai.webp',
+  google: 'google.webp',
+  meta: 'meta.webp',
+  阿里巴巴: 'aliyun.webp',
+  alibaba: 'aliyun.webp',
+  阿里云: 'aliyun.webp',
+  'alibaba cloud': 'aliyun.webp',
+  百度: 'baidu.webp',
+  baidu: 'baidu.webp',
+  百度智能云: 'baidu.webp',
+  'baidu cloud': 'baidu.webp',
+  腾讯: 'tencent.webp',
+  tencent: 'tencent.webp',
+  腾讯云: 'tencent.webp',
+  'tencent cloud': 'tencent.webp',
+  字节跳动: 'volcengine.webp',
+  bytedance: 'volcengine.webp',
+  智谱: 'zhipu.webp',
+  智谱华章: 'zhipu.webp',
+  '智谱 ai': 'zhipu.webp',
+  'zhipu ai': 'zhipu.webp',
+  深度求索: 'deepseek.webp',
+  deepseek: 'deepseek.webp',
+  月之暗面: 'moonshot.webp',
+  'moonshot ai': 'moonshot.webp',
+  稀宇科技: 'minimaxi.webp',
+  minimax: 'minimaxi.webp',
+  x: 'xai.webp',
+  xai: 'xai.webp',
+  'github, inc.': 'github.webp',
+  github: 'github.webp',
+  microsoft: 'azure.webp',
+  amazon: 'aws.webp',
+  aws: 'aws.webp',
+  nvidia: 'nvidia.webp',
+  科大讯飞: 'iflytek.webp',
+  iflytek: 'iflytek.webp',
+  阶跃星辰: 'stepfun.webp',
+  stepfun: 'stepfun.webp',
+  百川智能: 'baichuan.webp',
+  'baichuan ai': 'baichuan.webp',
+  零一万物: '01ai.webp',
+  '01.ai': '01ai.webp',
+  'mistral ai': 'mistral.webp',
+};
+
+export function resolveCompanyWatermarkFilename(item: Pick<Item, 'company' | 'companyEn' | 'icon'>): string {
+  const candidates = [item.company, item.companyEn]
+    .filter((c): c is string => Boolean(c && c.trim()))
+    .map((c) => c.trim().toLowerCase());
+  for (const key of candidates) {
+    const mapped = COMPANY_LOGO_MAP[key];
+    if (mapped && iconUrlMap.has(mapped)) {
+      return mapped;
+    }
+  }
+  return item.icon;
+}
+
 export function resolveIconUrl(filename: string): string {
   const url = iconUrlMap.get(filename);
   if (!url) {
+    if (import.meta.env.DEV) {
+      return `/__admin/api/icons/${encodeURIComponent(filename)}`;
+    }
     throw new Error(`Missing icon asset in src/assets/icons/: ${filename}`);
   }
   return url;
 }
 
-export function getActiveCatalog(): ActiveCatalog {
-  const site = getSiteConfig();
+export function getActiveCatalog(locale: Locale = 'zh'): ActiveCatalog {
+  const isEn = locale === 'en';
+  const site = getSiteConfig(locale);
   const vocabTags = getTagVocabulary();
   const categories = CategoriesSchema.parse(categoriesRaw).filter((c) => c.status === 'active');
   const activeItems = ItemsSchema.parse(itemsRaw).filter((i) => i.status === 'active');
 
   const itemsByCategory = new Map<string, ResolvedItem[]>();
-  const usedTags = new Set<string>();
 
   for (const item of activeItems) {
+    const displayName = isEn && item.nameEn ? item.nameEn : item.name;
+    const displayCompany = isEn && item.companyEn ? item.companyEn : item.company;
+    const displayDescription = isEn && item.descriptionEn ? item.descriptionEn : item.description;
     const resolved: ResolvedItem = {
       ...item,
+      displayName,
+      displayCompany,
+      displayDescription,
       iconUrl: resolveIconUrl(item.icon),
+      watermarkIconUrl: resolveIconUrl(resolveCompanyWatermarkFilename(item)),
       outboundUrl: buildOutboundUrl(item.url, site.utm),
-      initial: Array.from(item.name.trim())[0]?.toUpperCase() || 'A',
+      initial: Array.from(displayName.trim())[0]?.toUpperCase() || 'A',
     };
     const bucket = itemsByCategory.get(item.categoryId);
     if (bucket) {
@@ -83,29 +178,22 @@ export function getActiveCatalog(): ActiveCatalog {
     } else {
       itemsByCategory.set(item.categoryId, [resolved]);
     }
-    for (const tag of item.features) {
-      usedTags.add(tag);
-    }
   }
 
   const resolvedCategories: ResolvedCategory[] = categories
     .map((cat) => ({
       ...cat,
+      displayName: isEn && cat.nameEn ? cat.nameEn : cat.name,
+      displayDescription: isEn && cat.descriptionEn ? cat.descriptionEn : cat.description,
       items: itemsByCategory.get(cat.id) ?? [],
     }))
     .filter((cat) => cat.items.length > 0);
-
-  // Only show tags in the filter bar that are actually used by at least one active item, ordered by tags.json
-  const activeTags = [
-    ...vocabTags.filter((t) => usedTags.has(t)),
-    ...Array.from(usedTags).filter((t) => !vocabTags.includes(t)),
-  ];
 
   const totalActiveItems = resolvedCategories.reduce((sum, c) => sum + c.items.length, 0);
 
   return {
     site,
-    tags: activeTags,
+    tags: vocabTags,
     categories: resolvedCategories,
     totalActiveItems,
   };

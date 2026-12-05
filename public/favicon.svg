@@ -1,5 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#111827"/>
-  <path d="M18 20h10v24h18v-8H28V20H18z" fill="#F9FAFB"/>
-  <circle cx="43" cy="24" r="5" fill="#38BDF8"/>
+  <defs>
+    <linearGradient id="headFill" x1="10" y1="16" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F8FA"/>
+      <stop offset="55%" stop-color="#E4E4EC"/>
+      <stop offset="100%" stop-color="#C9C9D8"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#CFFAFE"/>
+      <stop offset="55%" stop-color="#7CE8FF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </radialGradient>
+    <radialGradient id="antBall" cx="38%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#F8F8FA"/>
+      <stop offset="65%" stop-color="#B8B8CB"/>
+      <stop offset="100%" stop-color="#8787A8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Antenna stem & ball -->
+  <rect x="29.5" y="10" width="5" height="9" rx="2" fill="#9797B3"/>
+  <circle cx="32" cy="8.5" r="5.5" fill="url(#antBall)" stroke="#76769B" stroke-width="2.5"/>
+
+  <!-- Left & right ear nubs -->
+  <rect x="2.5" y="33" width="6" height="10" rx="3" fill="#B1B1C6" stroke="#76769B" stroke-width="2.5"/>
+  <rect x="55.5" y="33" width="6" height="10" rx="3" fill="#B1B1C6" stroke="#76769B" stroke-width="2.5"/>
+
+  <!-- Main rounded-square robot head -->
+  <rect x="8" y="18" width="48" height="42" rx="10" fill="url(#headFill)" stroke="#76769B" stroke-width="3.2"/>
+  <!-- Inner left highlight sheen -->
+  <path d="M12.5 27.5 C12.5 23.5 14.5 22 18.5 22" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+
+  <!-- Subtle glasses/eye bridge -->
+  <rect x="27" y="32" width="10" height="4.5" rx="2" fill="#8787A8"/>
+
+  <!-- Left & right glowing cyan eyes -->
+  <circle cx="22.5" cy="34.5" r="7.2" fill="url(#eyeGlow)" stroke="#707097" stroke-width="3"/>
+  <circle cx="41.5" cy="34.5" r="7.2" fill="url(#eyeGlow)" stroke="#707097" stroke-width="3"/>
+  <!-- Crisp eye catchlights -->
+  <circle cx="20.4" cy="32.4" r="1.9" fill="#FFFFFF" opacity="0.92"/>
+  <circle cx="39.4" cy="32.4" r="1.9" fill="#FFFFFF" opacity="0.92"/>
+
+  <!-- Robot grill mouth -->
+  <rect x="20" y="47.5" width="24" height="7" rx="3.2" fill="#C5C5D5" stroke="#8787A8" stroke-width="2.4"/>
+  <line x1="28" y1="48" x2="28" y2="54" stroke="#8787A8" stroke-width="2.2"/>
+  <line x1="36" y1="48" x2="36" y2="54" stroke="#8787A8" stroke-width="2.2"/>
 </svg>

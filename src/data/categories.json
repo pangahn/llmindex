@@ -1,56 +1,74 @@
 [
   {
     "id": "chat_assistant",
-    "name": "AI对话平台",
-    "description": "面向日常问答、多模态理解、联网检索与深度推理的通用大模型对话平台。",
-    "status": "active"
-  },
-  {
-    "id": "efficiency_suite",
-    "name": "AI效率工具",
-    "description": "覆盖智能搜索、工作流编排、文档处理与知识管理的 AI 生产力工具。",
+    "name": "Chat",
+    "nameEn": "Chat",
+    "description": "支持日常问答、深度推理、联网查证与多模态理解的通用对话助手。",
+    "descriptionEn": "General-purpose assistants for conversation, deep reasoning, web search, and multimodal tasks.",
     "status": "active"
   },
   {
     "id": "coding_assistant",
-    "name": "Coding Agent",
-    "description": "面向软件开发的 AI IDE、命令行编程代理、代码补全与全栈生成工具。",
+    "name": "Agent",
+    "nameEn": "Agent",
+    "description": "覆盖桌面、IDE、命令行与云端沙箱的编程代理及全栈开发工具。",
+    "descriptionEn": "Coding agents and AI-native environments spanning desktop, IDE, CLI, and cloud sandboxes.",
+    "status": "active"
+  },
+  {
+    "id": "efficiency_suite",
+    "name": "Search",
+    "nameEn": "Search",
+    "description": "融合实时网页检索、信源引用与多轮追问的独立 AI 搜索与研究入口。",
+    "descriptionEn": "Standalone AI search and synthesis engines featuring inline citations, follow-ups, and deep research.",
     "status": "active"
   },
   {
     "id": "academic_research",
-    "name": "学术研究",
-    "description": "辅助文献检索、论文阅读、引文脉络梳理与科研资料整理的 AI 平台。",
+    "name": "Research",
+    "nameEn": "Research",
+    "description": "面向文献发现、引文脉络梳理、论文精读与综述写作的科研辅助平台。",
+    "descriptionEn": "Academic workspaces for paper discovery, citation graphs, close reading, and literature synthesis.",
     "status": "active"
   },
   {
     "id": "leader_board",
-    "name": "大模型竞技场",
-    "description": "提供大模型公开基准测评、盲测对战排名与推理性价比对比的评测榜单。",
+    "name": "Arena",
+    "nameEn": "Arena",
+    "description": "汇聚客观能力基准、匿名盲测对战与 API 推理性价比的公开评测榜单。",
+    "descriptionEn": "Public benchmarks, blind head-to-head arenas, and API latency-versus-price leaderboards.",
     "status": "active"
   },
   {
     "id": "creative_studio",
-    "name": "AI创意工坊",
-    "description": "聚焦文生图、图生视频、音频与音乐合成的多媒体内容创作平台。",
+    "name": "Studio",
+    "nameEn": "Studio",
+    "description": "涵盖音乐编曲、可控视频分镜与视觉素材生成的 AI 多媒体创作工坊。",
+    "descriptionEn": "Creative studios for music production, controllable video storyboarding, and visual generation.",
     "status": "active"
   },
   {
     "id": "visual_design",
-    "name": "图表设计平台",
-    "description": "支持流程图、架构图、白板草图与视觉原型绘制的在线设计工具。",
-    "status": "active"
+    "name": "Diagram",
+    "nameEn": "Diagram",
+    "description": "适合绘制架构图、流程图、线框草图与团队白板协作的在线绘图工具。",
+    "descriptionEn": "Online whiteboards and diagramming editors for system architectures, flowcharts, and wireframes.",
+    "status": "hidden"
   },
   {
     "id": "browse_assistant",
-    "name": "浏览器插件",
-    "description": "嵌入浏览器侧边栏与网页阅读场景的 AI 翻译、划词总结与辅助扩展。",
+    "name": "Browser",
+    "nameEn": "Browser",
+    "description": "嵌入浏览器侧边栏的双语对照翻译、长文速读与划词问答扩展。",
+    "descriptionEn": "Browser extensions and sidebars for bilingual translation, page summaries, and inline Q&A.",
     "status": "hidden"
   },
   {
     "id": "model_service",
-    "name": "开放平台",
-    "description": "提供大模型 API 接口、多模型聚合路由与云端推理部署的开发者服务平台。",
+    "name": "API",
+    "nameEn": "API",
+    "description": "面向开发者的模型开放接口、聚合路由网关与高吞吐云端推理平台。",
+    "descriptionEn": "Developer API consoles, unified model gateways, and high-throughput cloud inference platforms.",
     "status": "hidden"
   }
 ]
