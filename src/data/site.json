@@ -49,5 +49,13 @@
   "analytics": {
     "ga4Id": "G-YS4P2ZHLNJ",
     "baiduId": "eb1d02c6244bbcfb2938f1fa64cef792"
+  },
+  "kofi": {
+    "enabled": true,
+    "username": "ganpan",
+    "buttonText": "打赏支持",
+    "buttonTextEn": "Support me",
+    "backgroundColor": "#00b9fe",
+    "textColor": "#fff"
   }
 }

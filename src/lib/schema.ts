@@ -49,6 +49,16 @@ export const SiteConfigSchema = z.object({
     ga4Id: z.string(),
     baiduId: z.string(),
   }),
+  kofi: z
+    .object({
+      enabled: z.boolean(),
+      username: z.string(),
+      buttonText: z.string().default('打赏支持'),
+      buttonTextEn: z.string().default('Support me'),
+      backgroundColor: z.string().default('#00b9fe'),
+      textColor: z.string().default('#fff'),
+    })
+    .optional(),
 });
 export type SiteConfig = z.infer<typeof SiteConfigSchema>;
 

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import KofiFloat from '../components/KofiFloat.astro';
 import type { LocalizedSite } from '../lib/catalog';
 import { UI_STRINGS, switchLocalePath, type Locale } from '../lib/i18n';
 
@@ -44,6 +45,7 @@ const structuredData = jsonLd
   : [baseWebsiteLd];
 
 const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
+const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
 ---
 
 <!doctype html>
@@ -155,5 +157,17 @@ const loadAdSense = Boolean(site.adsense.enabled && site.adsense.clientId);
   </head>
   <body class="min-h-screen flex flex-col selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-900">
     <slot />
+    {
+      loadKofi && site.kofi && (
+        <KofiFloat
+          username={site.kofi.username}
+          locale={locale}
+          buttonText={site.kofi.buttonText}
+          buttonTextEn={site.kofi.buttonTextEn}
+          backgroundColor={site.kofi.backgroundColor}
+          textColor={site.kofi.textColor}
+        />
+      )
+    }
   </body>
 </html>

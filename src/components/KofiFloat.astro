@@ -1,0 +1,212 @@
+---
+import type { Locale } from '../lib/i18n';
+
+interface Props {
+  username: string;
+  locale: Locale;
+  buttonText?: string;
+  buttonTextEn?: string;
+  backgroundColor?: string;
+  textColor?: string;
+}
+
+const {
+  username,
+  locale,
+  buttonText = '打赏支持',
+  buttonTextEn = 'Support me',
+  backgroundColor = '#00b9fe',
+  textColor = '#fff',
+} = Astro.props;
+
+const isEn = locale === 'en';
+const label = isEn ? buttonTextEn : buttonText;
+const panelTitle = isEn ? 'Support on Ko-fi' : '通过 Ko-fi 打赏支持';
+const openNewTabLabel = isEn ? 'New tab' : '新窗口';
+const closeLabel = isEn ? 'Close' : '关闭';
+const loadingLabel = isEn ? 'Loading Ko-fi...' : '正在加载 Ko-fi…';
+const kofiPageUrl = `https://ko-fi.com/${username}`;
+const kofiEmbedUrl = `https://ko-fi.com/${username}/?hidefeed=true&widget=true&embed=true&preview=true`;
+---
+
+<!-- Backdrop for click-outside dismiss -->
+<div
+  id="kofi-float-backdrop"
+  class="fixed inset-0 z-40 bg-black/20 dark:bg-black/45 opacity-0 pointer-events-none transition-opacity duration-300"
+  aria-hidden="true"
+>
+</div>
+
+<!-- Right-edge vertically centered floating trigger button -->
+<button
+  id="kofi-float-btn"
+  type="button"
+  aria-expanded="false"
+  aria-controls="kofi-float-panel"
+  aria-label={label}
+  style={`background-color: ${backgroundColor}; color: ${textColor};`}
+  class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center justify-center gap-1.5 px-2.5 py-3.5 rounded-l-xl shadow-lg hover:pr-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500 transition-all duration-200 cursor-pointer select-none"
+>
+  <!-- Ko-fi coffee cup icon -->
+  <svg
+    class="w-5 h-5 shrink-0"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 7.5C4 6.67 4.67 6 5.5 6h10.75c.83 0 1.5.67 1.5 1.5v1h.75a3.5 3.5 0 0 1 0 7h-.92A5.5 5.5 0 0 1 12.25 19H9.5A5.5 5.5 0 0 1 4 13.5v-6Z"
+      fill="currentColor"
+      fill-opacity="0.95"
+    />
+    <path
+      d="M17.75 10.25h.75a1.75 1.75 0 1 1 0 3.5h-.75v-3.5Z"
+      fill={backgroundColor}
+    />
+    <path
+      d="M10.88 15.25c-.18 0-.36-.07-.5-.2l-1.9-1.78a1.77 1.77 0 0 1 2.4-2.6 1.77 1.77 0 0 1 2.4 2.6l-1.9 1.78c-.14.13-.32.2-.5.2Z"
+      fill="#ff5e5b"
+    />
+  </svg>
+  <span class="text-xs font-semibold tracking-wider leading-none [writing-mode:vertical-rl]">
+    {label}
+  </span>
+</button>
+
+<!-- Right-to-left slide-out tip card -->
+<aside
+  id="kofi-float-panel"
+  role="dialog"
+  aria-modal="false"
+  aria-label={panelTitle}
+  aria-hidden="true"
+  data-embed-url={kofiEmbedUrl}
+  class="fixed right-2 left-2 sm:left-auto sm:right-4 top-1/2 -translate-y-1/2 z-50 sm:w-[360px] max-h-[86vh] flex flex-col rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-2xl overflow-hidden translate-x-[calc(100%+2rem)] opacity-0 pointer-events-none transition-all duration-300 ease-out"
+>
+  <div class="flex items-center justify-between px-4 py-2.5 border-b border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/90 dark:bg-neutral-900/95 shrink-0">
+    <div class="flex items-center gap-2 min-w-0">
+      <span
+        class="inline-block w-2.5 h-2.5 rounded-full shrink-0"
+        style={`background-color: ${backgroundColor};`}
+      />
+      <span class="text-sm font-semibold text-neutral-900 dark:text-neutral-100 truncate">
+        {panelTitle}
+      </span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <a
+        href={kofiPageUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
+      >
+        {openNewTabLabel} ↗
+      </a>
+      <button
+        id="kofi-float-close"
+        type="button"
+        aria-label={closeLabel}
+        class="p-1 rounded-lg text-neutral-500 hover:text-neutral-900 hover:bg-neutral-200/70 dark:text-neutral-400 dark:hover:text-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M4.293 4.293a1 1 0 0 1 1.414 0L10 8.586l4.293-4.293a1 1 0 1 1 1.414 1.414L11.414 10l4.293 4.293a1 1 0 0 1-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L8.586 10 4.293 5.707a1 1 0 0 1 0-1.414Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="relative w-full h-[min(620px,calc(86vh-2.75rem))] bg-[#f9f9f9]">
+    <div
+      id="kofi-float-loading"
+      class="absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-neutral-500 bg-[#f9f9f9]"
+    >
+      <div class="w-5 h-5 rounded-full border-2 border-neutral-300 border-t-sky-500 animate-spin" />
+      <span>{loadingLabel}</span>
+    </div>
+    <iframe
+      id="kofi-float-iframe"
+      title={panelTitle}
+      allow="payment"
+      class="w-full h-full border-0 relative z-10 opacity-0 transition-opacity duration-200"
+      loading="lazy"
+    />
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    var btn = document.getElementById('kofi-float-btn');
+    var panel = document.getElementById('kofi-float-panel');
+    var backdrop = document.getElementById('kofi-float-backdrop');
+    var closeBtn = document.getElementById('kofi-float-close');
+    var iframe = document.getElementById('kofi-float-iframe');
+    var loading = document.getElementById('kofi-float-loading');
+
+    if (!btn || !panel || !backdrop || !closeBtn || !iframe) return;
+
+    var isOpen = false;
+    var loaded = false;
+
+    function openPanel() {
+      if (isOpen) return;
+      isOpen = true;
+
+      if (!loaded) {
+        var embedUrl = panel.getAttribute('data-embed-url');
+        if (embedUrl) {
+          iframe.addEventListener(
+            'load',
+            function () {
+              iframe.classList.remove('opacity-0');
+              if (loading) loading.classList.add('hidden');
+            },
+            { once: true }
+          );
+          iframe.setAttribute('src', embedUrl);
+          loaded = true;
+        }
+      }
+
+      btn.setAttribute('aria-expanded', 'true');
+      btn.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+
+      panel.setAttribute('aria-hidden', 'false');
+      panel.classList.remove('translate-x-[calc(100%+2rem)]', 'opacity-0', 'pointer-events-none');
+      panel.classList.add('translate-x-0', 'opacity-100', 'pointer-events-auto');
+
+      backdrop.setAttribute('aria-hidden', 'false');
+      backdrop.classList.remove('opacity-0', 'pointer-events-none');
+      backdrop.classList.add('opacity-100', 'pointer-events-auto');
+    }
+
+    function closePanel() {
+      if (!isOpen) return;
+      isOpen = false;
+
+      btn.setAttribute('aria-expanded', 'false');
+      btn.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+
+      panel.setAttribute('aria-hidden', 'true');
+      panel.classList.add('translate-x-[calc(100%+2rem)]', 'opacity-0', 'pointer-events-none');
+      panel.classList.remove('translate-x-0', 'opacity-100', 'pointer-events-auto');
+
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+      backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+    }
+
+    btn.addEventListener('click', openPanel);
+    closeBtn.addEventListener('click', closePanel);
+    backdrop.addEventListener('click', closePanel);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && isOpen) {
+        closePanel();
+        btn.focus();
+      }
+    });
+  })();
+</script>
