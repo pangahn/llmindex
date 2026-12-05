@@ -1,0 +1,41 @@
+---
+interface Props {
+  tags: string[];
+  totalCount: number;
+}
+
+const { tags, totalCount } = Astro.props;
+---
+
+<section aria-label="标签筛选" class="mb-6">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-xs font-medium text-neutral-500 dark:text-neutral-400 mr-0.5">特性筛选</span>
+    {
+      tags.map((tag) => (
+        <button
+          type="button"
+          data-tag-btn={tag}
+          aria-pressed="false"
+          class="tag-pill cursor-pointer rounded-full border border-neutral-200 bg-white px-2.5 py-1 text-xs text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+        >
+          {tag}
+        </button>
+      ))
+    }
+    <button
+      id="reset-filters-btn"
+      type="button"
+      hidden
+      class="cursor-pointer rounded-full border border-transparent px-2.5 py-1 text-xs font-medium text-neutral-600 underline underline-offset-4 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+    >
+      重置筛选
+    </button>
+    <span
+      id="filter-status"
+      aria-live="polite"
+      class="ml-auto text-xs text-neutral-500 dark:text-neutral-400"
+    >
+      共收录 {totalCount} 个工具
+    </span>
+  </div>
+</section>

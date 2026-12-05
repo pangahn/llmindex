@@ -1,0 +1,32 @@
+---
+import type { ResolvedCategory } from '../lib/catalog';
+
+interface Props {
+  categories: ResolvedCategory[];
+}
+
+const { categories } = Astro.props;
+---
+
+<nav
+  aria-label="分类快速导航"
+  class="sticky top-[61px] z-30 border-b border-neutral-200/70 bg-neutral-50/90 backdrop-blur-md dark:border-neutral-800/70 dark:bg-neutral-950/90"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div id="category-nav-list" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-2.5">
+      {
+        categories.map((cat, idx) => (
+          <a
+            href={`#${cat.id}`}
+            data-category-link={cat.id}
+            aria-current={idx === 0 ? 'true' : undefined}
+            class="category-pill inline-flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-white"
+          >
+            <span>{cat.name}</span>
+            <span class="text-[11px] opacity-60">{cat.items.length}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>

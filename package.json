@@ -1,0 +1,42 @@
+{
+  "name": "llmindex",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm catalog:validate && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "admin": "tsx tools/admin-server.ts",
+    "catalog:validate": "tsx tools/cli/validate.ts",
+    "catalog:format": "tsx tools/cli/format.ts",
+    "catalog:add": "tsx tools/cli/manage.ts add",
+    "catalog:update": "tsx tools/cli/manage.ts update",
+    "catalog:delete": "tsx tools/cli/manage.ts delete",
+    "catalog:list": "tsx tools/cli/manage.ts list",
+    "catalog:check-links": "tsx tools/cli/check-links.ts",
+    "icon:fetch": "tsx tools/cli/fetch-icon.ts",
+    "icon:optimize": "tsx tools/cli/optimize-icons.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@hono/node-server": "^2.1.11",
+    "@types/node": "^26.6.11",
+    "hono": "^4.13.23",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

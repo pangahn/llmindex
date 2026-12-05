@@ -1,9 +1,0 @@
-tranco
-cairosvg
-python-dotenv
-tinify
-lark-oapi
-pandas
-tabulate
-tqdm
-boto3

@@ -1,0 +1,36 @@
+---
+import type { SiteConfig } from '../lib/schema';
+
+interface Props {
+  site: SiteConfig;
+  slotKey: 'topBanner' | 'midList';
+}
+
+const { site, slotKey } = Astro.props;
+const slotId = site.adsense.slots[slotKey];
+const shouldRender = Boolean(site.adsense.enabled && site.adsense.clientId && slotId);
+---
+
+{
+  shouldRender && (
+    <aside
+      aria-label="赞助广告"
+      class="my-6 flex min-h-[108px] flex-col items-center justify-center rounded-xl border border-neutral-200/70 bg-neutral-100/50 px-3 py-2 dark:border-neutral-800/70 dark:bg-neutral-900/40"
+    >
+      <span class="mb-1 self-end text-[10px] tracking-wider text-neutral-400 dark:text-neutral-500">
+        广告
+      </span>
+      <ins
+        class="adsbygoogle block w-full"
+        style="display:block;min-height:90px"
+        data-ad-client={site.adsense.clientId}
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </aside>
+  )
+}

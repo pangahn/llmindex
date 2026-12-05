@@ -1,0 +1,68 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getActiveCatalog } from '../lib/catalog';
+
+const { site, categories, totalActiveItems } = getActiveCatalog();
+---
+
+<BaseLayout
+  site={site}
+  title="关于本站"
+  description={`了解${site.title}的站点定位、AI 工具收录标准与日常维护机制。`}
+  canonicalPath="/about"
+>
+  <Header site={site} />
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+    <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+      <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+        <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+          关于{site.title}
+        </h1>
+        <p class="mt-2 text-neutral-500 dark:text-neutral-400">
+          专注中文用户的极简大模型与 AI 工具导航（llmindex.link）
+        </p>
+      </header>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">站点定位</h2>
+        <p>
+          随着大语言模型与生成式 AI 应用的快速发展，同类工具层出不穷，优质产品的官方入口往往分散在各个渠道。
+          <strong>{site.title}</strong> 致力于维护一份简洁、客观、可持续更新的 AI 工具索引，当前已按
+          {categories.length} 个使用场景分类收录 {totalActiveItems} 款常用工具，涵盖通用对话、效率办公、AI 编程、学术研究、模型评测、多媒体创作、图表设计与开发者开放平台。
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">收录标准</h2>
+        <p>为保证导航的实用性与可读性，本站采用人工审核与定期巡检机制，优先收录满足以下条件的产品：</p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong>官方直达</strong>：仅收录产品官方网站、官方文档或开源仓库地址，不收录套壳镜像、诱导下载站或来路不明的跳转页。</li>
+          <li><strong>明确价值</strong>：具备清晰的功能定位与实际可用性，能够解决特定场景下的效率、创作或研发问题。</li>
+          <li><strong>持续维护</strong>：服务长期可访问且保持更新；若工具停止运营或长期无法访问，将在巡检后下架归档。</li>
+          <li><strong>客观描述</strong>：所有简介均围绕功能特性与适用场景客观撰写，不使用夸大宣传用语。</li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">免责声明</h2>
+        <p>
+          本站仅提供第三方 AI 工具的公开网址导航与基础信息介绍，不代表与被收录产品存在隶属或担保关系。第三方网站的服务质量、计费规则、隐私条款及内容合规性由对应服务提供方自行负责，请在使用前查阅其官方条款。
+        </p>
+      </section>
+
+      <div class="pt-2">
+        <a
+          href="/"
+          class="inline-flex items-center gap-1 text-sm font-medium text-neutral-900 underline underline-offset-4 hover:opacity-80 dark:text-neutral-100"
+        >
+          ← 返回工具导航首页
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer site={site} />
+</BaseLayout>

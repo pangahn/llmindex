@@ -1,0 +1,37 @@
+{
+  "title": "大模型导航",
+  "subtitle": "精选中文友好、持续更新的大模型与 AI 工具导航",
+  "description": "大模型导航（llmindex.link）收录常用大语言模型、AI 对话平台、编程助手、学术研究、创意生成与模型开放平台，帮助用户快速发现并对比合适的 AI 工具。",
+  "keywords": [
+    "AI导航",
+    "大模型导航",
+    "人工智能工具",
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "DeepSeek",
+    "AI编程助手",
+    "AI创作工具",
+    "LLM"
+  ],
+  "siteUrl": "https://llmindex.link",
+  "author": "大模型导航",
+  "githubUrl": "https://github.com/pangahn/llmindex",
+  "contactEmail": "",
+  "utm": {
+    "enabled": true,
+    "source": "llmindex.link"
+  },
+  "adsense": {
+    "enabled": false,
+    "clientId": "",
+    "slots": {
+      "topBanner": "",
+      "midList": ""
+    }
+  },
+  "analytics": {
+    "ga4Id": "G-YS4P2ZHLNJ",
+    "baiduId": "eb1d02c6244bbcfb2938f1fa64cef792"
+  }
+}

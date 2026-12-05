@@ -1,0 +1,98 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteConfig } from '../lib/catalog';
+
+const site = getSiteConfig();
+---
+
+<BaseLayout
+  site={site}
+  title="隐私政策"
+  description={`${site.title}的隐私政策，说明 Cookie、网站统计与 Google AdSense 广告服务的数据使用规则。`}
+  canonicalPath="/privacy"
+>
+  <Header site={site} />
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-10 sm:px-6">
+    <article class="space-y-8 text-sm leading-7 text-neutral-700 dark:text-neutral-300">
+      <header class="border-b border-neutral-200 pb-6 dark:border-neutral-800">
+        <h1 class="text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+          隐私政策
+        </h1>
+        <p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">
+          最后更新日期：2026 年 12 月
+        </p>
+      </header>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">1. 我们收集的信息</h2>
+        <p>
+          <strong>{site.title}</strong> 是一个静态导航网站，不要求注册账号，也不会主动收集您的姓名、手机号或密码等个人敏感信息。
+          为保存您的界面主题偏好（浅色 / 深色 / 跟随系统），本站仅在您浏览器的 <code>localStorage</code> 中存储主题设置项。
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">2. Cookie 与网站分析服务</h2>
+        <p>
+          为持续优化内容质量与页面性能，本站可能使用 <strong>Google Analytics（GA4）</strong> 与 <strong>百度统计</strong> 收集匿名的聚合访问数据（如页面访问量、设备类型、访问来源与区域分布）。这些服务可能会在您的浏览器中设置 Cookie 或使用类似技术。您可以通过浏览器设置禁用或清除 Cookie。
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">3. Google AdSense 广告服务</h2>
+        <p>
+          本站可能通过 <strong>Google AdSense</strong> 展示广告以维持域名与运营成本。Google 及其广告合作伙伴可能会使用 Cookie（包括 DoubleClick Cookie）根据您对本站及其他网站的访问记录展示相关性更高的广告。
+        </p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li>
+            您可以随时前往
+            <a
+              href="https://adssettings.google.com/"
+              target="_blank"
+              rel="noopener"
+              class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
+            >
+              Google 广告设置
+            </a>
+            关闭个性化广告，或访问
+            <a
+              href="https://policies.google.com/technologies/ads"
+              target="_blank"
+              rel="noopener"
+              class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100"
+            >
+              Google 广告与隐私政策
+            </a>
+            了解详情。
+          </li>
+          <li>
+            对于来自欧洲经济区（EEA）、英国及瑞士的访客，在启用广告投放时，本站将通过经 Google 认证的同意管理平台（CMP）征求您的 Cookie 与广告授权，您可随时调整或撤回同意。
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">4. 第三方外链说明</h2>
+        <p>
+          本站包含大量指向外部 AI 工具网站的链接。点击跳转后，您的访问行为将受目标网站各自的隐私政策约束。本站对第三方网站的内容及隐私实践不承担控制责任。
+        </p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-neutral-900 dark:text-neutral-100">5. 联系我们</h2>
+        <p>
+          如对本隐私政策有任何疑问或建议，请通过
+          <a href="/contact" class="underline underline-offset-4 hover:text-neutral-900 dark:hover:text-neutral-100">
+            联系与收录页面
+          </a>
+          与我们取得联系。
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <Footer site={site} />
+</BaseLayout>
