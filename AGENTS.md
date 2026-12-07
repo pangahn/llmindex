@@ -55,19 +55,19 @@ EOF
 # 更新已有工具（支持单条对象或对象数组批量更新）
 pnpm catalog:update --file /tmp/patches.json
 
+# 删除工具
+pnpm catalog:delete --id <id>
+
 # 规范化序列化格式（固定字段顺序、2 空格缩进、不转义中文、末尾换行）
 pnpm catalog:format --json
 
-# 校验全量数据与图标完整性（构建闸门：error 阻断，warning 提示）
-pnpm catalog:validate --json
-
-# 并发检测 active 链接可达性
-pnpm catalog:check-links --json
+# 类型检查与生产构建校验（构建期通过 Zod Schema 校验全量数据与图标完整性）
+pnpm check && pnpm build
 ```
 
 ## 4. 新增一个工具的标准闭环
 
 1. 先用 `pnpm icon:fetch --url <url> --name <iconName> --json` 尝试抓图；若抓图不理想，请提示用户人工替换。
 2. 通过 `pnpm catalog:add --stdin` 或 `--file` 写入工具信息（含 25~45 字客观中文简介与受控标签）。
-3. 运行 `pnpm catalog:validate --json`，确认 `ok: true` 且无新增预期外 warning。
+3. 运行 `pnpm check && pnpm build`，确认类型检查与全量数据、图标校验通过。
 4. **不要自动执行 `git commit` 或 `git push`**，将 `git diff` 留给用户审阅后提交。
