@@ -1,6 +1,7 @@
-# 大模型导航（LLM INDEX）
+# 大模型导航（LLM Index / llmindex）
 
-面向中文用户的极简 AI 与大语言模型工具导航站：[https://llmindex.link](https://llmindex.link)
+干净无套壳的 AI 工具导航与前沿大模型官网入口：[https://llmindex.link/](https://llmindex.link/)  
+LLM Index (`llmindex.link`) — A clean, curated AI tools directory with direct official links to frontier LLMs, coding agents, AI search, academic research, and leaderboards: [https://llmindex.link/en/](https://llmindex.link/en/)
 
 ## 架构特点
 

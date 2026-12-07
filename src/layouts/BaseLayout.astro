@@ -25,6 +25,7 @@ const {
 const t = UI_STRINGS[locale];
 const pageTitle = title ? `${title} - ${site.displayTitle}` : `${site.displayTitle} - ${site.displaySubtitle}`;
 const canonicalUrl = new URL(canonicalPath, site.siteUrl).toString();
+const localeRootUrl = new URL(locale === 'en' ? '/en/' : '/', site.siteUrl).toString();
 const zhAlternateUrl = new URL(switchLocalePath(canonicalPath, 'zh'), site.siteUrl).toString();
 const enAlternateUrl = new URL(switchLocalePath(canonicalPath, 'en'), site.siteUrl).toString();
 const ogImageUrl = new URL('/og-image.png', site.siteUrl).toString();
@@ -33,9 +34,19 @@ const baseWebsiteLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: site.displayTitle,
-  url: canonicalUrl,
+  alternateName: ['llmindex', 'LLM Index', '大模型导航', 'llmindex.link'],
+  url: localeRootUrl,
   description: site.displayDescription,
   inLanguage: t.langTag,
+  sameAs: [site.githubUrl],
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${localeRootUrl}?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 const structuredData = jsonLd
