@@ -1820,14 +1820,14 @@
     "companyEn": "MiniMax",
     "description": "擅长中文咬字与流行曲风的音乐创作工具，输入歌词即可生成人声小样、短视频配乐或伴奏。",
     "descriptionEn": "Creates natural vocal tracks and instrumentals from lyrics and style tags for demos and short videos.",
-    "url": "https://www.minimax.cn/audio/music",
+    "url": "https://www.minimax.cn/audio",
     "icon": "minimaxi.webp",
     "features": [
       "音乐生成"
     ],
     "status": "active",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "stable-audio",
@@ -2801,5 +2801,41 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "synara",
+    "categoryId": "agent_development_environment",
+    "name": "Synara",
+    "nameEn": "Synara",
+    "company": "Synara",
+    "companyEn": "Synara",
+    "description": "开源本地优先的编码智能体工作台，支持独立工作区并行运行、代码差异审查与跨设备远程操控。",
+    "descriptionEn": "Open-source local-first ADE for running coding agents in parallel Git worktrees with diff review and remote control.",
+    "url": "https://trysynara.com/",
+    "icon": "synara.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "traycer",
+    "categoryId": "agent_development_environment",
+    "name": "Traycer",
+    "nameEn": "Traycer",
+    "company": "Traycer",
+    "companyEn": "Traycer",
+    "description": "开源桌面端智能体开发工作台，主打先规划规约再交由多种编码代理在独立工作区并行执行。",
+    "descriptionEn": "Open-source ADE focused on shared specs and parallel execution across coding agents with isolated worktrees.",
+    "url": "https://traycer.ai/",
+    "icon": "traycer.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-08"
   }
 ]
