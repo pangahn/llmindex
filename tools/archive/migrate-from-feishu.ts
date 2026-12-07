@@ -442,7 +442,6 @@ async function main() {
     },
     analytics: {
       ga4Id: 'G-YS4P2ZHLNJ',
-      baiduId: 'eb1d02c6244bbcfb2938f1fa64cef792',
     },
   };
 

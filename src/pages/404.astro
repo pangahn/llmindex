@@ -1,0 +1,111 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getActiveCatalog } from '../lib/catalog';
+
+const { site, totalActiveItems } = getActiveCatalog('zh');
+---
+
+<BaseLayout
+  site={site}
+  locale="zh"
+  title="404"
+  description="页面未找到 — 目标路径未在索引中命中。"
+  canonicalPath="/"
+  noindex={true}
+>
+  <Header site={site} locale="zh" currentPath="/" />
+
+  <main class="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center px-4 py-20 sm:px-6">
+    <section class="w-full text-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 font-mono text-xs text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400">
+        <span class="h-1.5 w-1.5 rounded-full bg-neutral-900 dark:bg-neutral-100" aria-hidden="true"></span>
+        <span>status: hallucination_detected</span>
+      </div>
+
+      <div
+        class="mt-6 select-none font-mono text-7xl font-bold leading-none tracking-tighter text-neutral-900 sm:text-8xl dark:text-neutral-100"
+        aria-label="404"
+      >
+        40<span class="hallucination-echo">4</span>
+      </div>
+
+      <h1
+        id="nf-title"
+        class="mt-5 text-xl font-semibold tracking-tight text-neutral-900 sm:text-2xl dark:text-neutral-100"
+      >
+        这个页面可能是模型产生的一次幻觉
+      </h1>
+
+      <p
+        id="nf-desc"
+        class="mx-auto mt-3 max-w-md text-sm leading-relaxed text-neutral-500 dark:text-neutral-400"
+      >
+        目标路径未在索引中命中，返回首页继续浏览全部 {totalActiveItems} 款精选 AI 工具。
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <a
+          id="nf-home"
+          href="/"
+          class="inline-flex items-center justify-center rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-200"
+        >
+          返回首页
+        </a>
+        <a
+          id="nf-contact"
+          href="/contact/"
+          class="inline-flex items-center justify-center rounded-lg border border-neutral-300 bg-white px-5 py-2.5 text-sm font-medium text-neutral-800 transition hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800"
+        >
+          提交收录
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer site={site} locale="zh" />
+</BaseLayout>
+
+<style>
+  .hallucination-echo {
+    position: relative;
+    display: inline-block;
+  }
+  .hallucination-echo::after {
+    content: '4';
+    position: absolute;
+    left: 6px;
+    top: -3px;
+    opacity: 0.16;
+    filter: blur(1.5px);
+    pointer-events: none;
+  }
+</style>
+
+<script is:inline define:vars={{ totalActiveItems }}>
+  (function () {
+    if (!window.location.pathname.startsWith('/en/')) return;
+    document.documentElement.lang = 'en';
+    document.title = '404 - LLM Index';
+    var title = document.getElementById('nf-title');
+    var desc = document.getElementById('nf-desc');
+    var home = document.getElementById('nf-home');
+    var contact = document.getElementById('nf-contact');
+    if (title) title.textContent = 'Looks like this page was a hallucination';
+    if (desc) {
+      desc.textContent =
+        'No route is indexed at this URL. Return home to browse all ' +
+        totalActiveItems +
+        ' curated AI tools.';
+    }
+    if (home) {
+      home.textContent = 'Back to Home';
+      home.setAttribute('href', '/en/');
+    }
+    if (contact) {
+      contact.textContent = 'Submit a Tool';
+      contact.setAttribute('href', '/en/contact/');
+    }
+  })();
+</script>

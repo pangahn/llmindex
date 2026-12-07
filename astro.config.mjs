@@ -12,7 +12,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/ads.txt'),
+      filter: (page) =>
+        !page.endsWith('/ads.txt') && !page.endsWith('/404/') && !page.endsWith('/404'),
     }),
   ],
   vite: {

@@ -47,7 +47,6 @@ export const SiteConfigSchema = z.object({
   }),
   analytics: z.object({
     ga4Id: z.string(),
-    baiduId: z.string(),
   }),
   kofi: z
     .object({
@@ -77,6 +76,10 @@ export type Category = z.infer<typeof CategorySchema>;
 
 export const CategoriesSchema = z.array(CategorySchema);
 
+export const HttpUrlSchema = z
+  .url('URL 格式不合法')
+  .refine((u) => u.startsWith('http://') || u.startsWith('https://'), 'URL 必须以 http:// 或 https:// 开头');
+
 export const ItemSchema = z.object({
   id: ItemIdSchema,
   categoryId: CategoryIdSchema,
@@ -86,9 +89,8 @@ export const ItemSchema = z.object({
   companyEn: z.string().optional(),
   description: z.string().default(''),
   descriptionEn: z.string().optional(),
-  url: z
-    .url('URL 格式不合法')
-    .refine((u) => u.startsWith('http://') || u.startsWith('https://'), 'URL 必须以 http:// 或 https:// 开头'),
+  url: HttpUrlSchema,
+  urlEn: HttpUrlSchema.optional(),
   icon: IconFilenameSchema,
   features: z.array(z.string().min(1)).default([]),
   status: StatusSchema,

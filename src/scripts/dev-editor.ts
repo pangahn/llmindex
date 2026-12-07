@@ -747,6 +747,10 @@ export function initDevEditor(): void {
           <input id="di-url" class="dev-input" type="url" placeholder="https://example.com/" />
         </div>
         <div class="dev-field">
+          <label for="di-url-en">官网链接（英文，可选）</label>
+          <input id="di-url-en" class="dev-input" type="url" placeholder="留空则沿用上方链接，如 https://example.com/" />
+        </div>
+        <div class="dev-field">
           <label for="di-desc">
             <span>中文简介（悬停提示与搜索）</span>
             <span id="di-desc-count" class="dev-desc-count">0 字（建议 25~45 字）</span>
@@ -1040,6 +1044,7 @@ export function initDevEditor(): void {
     const displayName = isEnPage && item.nameEn ? item.nameEn : item.name;
     const displayCompany = isEnPage && item.companyEn ? item.companyEn : item.company;
     const displayDesc = isEnPage && item.descriptionEn ? item.descriptionEn : item.description;
+    const displayUrl = isEnPage && item.urlEn ? item.urlEn : item.url;
     const searchIndex = [
       item.name,
       item.nameEn,
@@ -1053,7 +1058,7 @@ export function initDevEditor(): void {
       .toLowerCase();
 
     const a = document.createElement('a');
-    a.href = buildOutboundUrl(item.url);
+    a.href = buildOutboundUrl(displayUrl);
     a.target = '_blank';
     a.rel = 'noopener';
     a.setAttribute('data-tool-card', '');
@@ -1090,7 +1095,7 @@ export function initDevEditor(): void {
         <div class="dev-card-actions">
           <button type="button" class="dev-icon-btn" data-card-act="edit" title="编辑详情">✎ 编辑</button>
           <button type="button" class="dev-icon-btn" data-card-act="toggle-status" title="${item.status === 'active' ? '点击隐藏' : '点击恢复展示'}">${item.status === 'active' ? '隐藏' : '显示'}</button>
-          <a class="dev-icon-btn" data-card-act="open" href="${escapeHtml(item.url)}" target="_blank" rel="noopener" title="打开原链接">↗</a>
+          <a class="dev-icon-btn" data-card-act="open" href="${escapeHtml(displayUrl)}" target="_blank" rel="noopener" title="打开原链接">↗</a>
         </div>
       </div>
     `;
@@ -1342,6 +1347,7 @@ export function initDevEditor(): void {
     id: itemBackdrop.querySelector('#di-id') as HTMLInputElement,
     category: itemBackdrop.querySelector('#di-category') as HTMLSelectElement,
     url: itemBackdrop.querySelector('#di-url') as HTMLInputElement,
+    urlEn: itemBackdrop.querySelector('#di-url-en') as HTMLInputElement,
     desc: itemBackdrop.querySelector('#di-desc') as HTMLTextAreaElement,
     descEn: itemBackdrop.querySelector('#di-desc-en') as HTMLTextAreaElement,
     descCount: itemBackdrop.querySelector('#di-desc-count') as HTMLElement,
@@ -1482,6 +1488,7 @@ export function initDevEditor(): void {
       di.id.readOnly = true;
       populateCategorySelect(item.categoryId);
       di.url.value = item.url;
+      di.urlEn.value = item.urlEn || '';
       di.desc.value = item.description || '';
       di.descEn.value = item.descriptionEn || '';
       di.icon.value = item.icon;
@@ -1502,6 +1509,7 @@ export function initDevEditor(): void {
       di.id.readOnly = false;
       populateCategorySelect(defaultCategoryId || categories[0]?.id || '');
       di.url.value = '';
+      di.urlEn.value = '';
       di.desc.value = '';
       di.descEn.value = '';
       di.icon.value = '';
@@ -1535,6 +1543,7 @@ export function initDevEditor(): void {
     const companyEn = di.companyEn.value.trim();
     const categoryId = di.category.value;
     const url = di.url.value.trim();
+    const urlEn = di.urlEn.value.trim();
     const description = di.desc.value.trim();
     const descriptionEn = di.descEn.value.trim();
     const icon = di.icon.value.trim().toLowerCase();
@@ -1555,6 +1564,16 @@ export function initDevEditor(): void {
     } catch {
       return { error: '官网链接格式不合法' };
     }
+    if (urlEn) {
+      if (!/^https?:\/\/.+/.test(urlEn)) {
+        return { error: '英文官网链接必须以 http:// 或 https:// 开头' };
+      }
+      try {
+        new URL(urlEn);
+      } catch {
+        return { error: '英文官网链接格式不合法' };
+      }
+    }
     if (!/^[a-z0-9][a-z0-9._-]*\.webp$/.test(icon)) {
       return { error: '请先抓取、上传或选择一个 .webp 图标' };
     }
@@ -1569,6 +1588,7 @@ export function initDevEditor(): void {
       description,
       ...(descriptionEn ? { descriptionEn } : {}),
       url,
+      ...(urlEn ? { urlEn } : {}),
       icon,
       features: Array.from(editingItemTags),
       status,
@@ -1607,6 +1627,9 @@ export function initDevEditor(): void {
       if (fresh && fresh.url !== di.url.value.trim()) {
         di.url.value = fresh.url; // reflect stripped UTM params if any
       }
+      if (fresh && (fresh.urlEn || '') !== di.urlEn.value.trim()) {
+        di.urlEn.value = fresh.urlEn || '';
+      }
     }
   }
 
@@ -1634,6 +1657,7 @@ export function initDevEditor(): void {
   di.company.addEventListener('input', scheduleItemAutoSave);
   di.companyEn.addEventListener('input', scheduleItemAutoSave);
   di.url.addEventListener('input', scheduleItemAutoSave);
+  di.urlEn.addEventListener('input', scheduleItemAutoSave);
   di.desc.addEventListener('input', () => {
     updateDescCounter();
     scheduleItemAutoSave();
@@ -1644,7 +1668,7 @@ export function initDevEditor(): void {
     scheduleItemAutoSave();
   });
 
-  for (const field of [di.name, di.nameEn, di.company, di.companyEn, di.url, di.desc, di.descEn, di.icon]) {
+  for (const field of [di.name, di.nameEn, di.company, di.companyEn, di.url, di.urlEn, di.desc, di.descEn, di.icon]) {
     field.addEventListener('blur', () => {
       if (editingItemId) saveEditedItemNow();
     });

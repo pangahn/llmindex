@@ -58,6 +58,26 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "xai-chat",
+    "categoryId": "chat_assistant",
+    "name": "Grok",
+    "company": "SpaceXAI",
+    "description": "擅长实时资讯追踪与热点分析的多模态助手，支持深度推理、研究与生图。",
+    "descriptionEn": "Real-time news and reasoning assistant with deep research, multimodal chat, and image generation.",
+    "url": "https://grok.com/",
+    "icon": "xai.webp",
+    "features": [
+      "多模态",
+      "联网搜索",
+      "深度思考",
+      "深度研究",
+      "图像生成"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
     "id": "meta-muse",
     "categoryId": "chat_assistant",
     "name": "Muse",
@@ -72,26 +92,6 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "kimi",
-    "categoryId": "chat_assistant",
-    "name": "Kimi",
-    "company": "月之暗面",
-    "companyEn": "Moonshot AI",
-    "description": "主打长文本与多文件关联精读，支持联网核查、学术检索与深度研究整理。",
-    "descriptionEn": "Built for long-context multi-file reading, cited web search, and structured deep research.",
-    "url": "https://www.kimi.com/",
-    "icon": "kimi.webp",
-    "features": [
-      "多模态",
-      "联网搜索",
-      "深度思考",
-      "深度研究"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
   },
   {
@@ -112,6 +112,92 @@
       "深度研究",
       "图像生成",
       "视频生成"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "doubao",
+    "categoryId": "chat_assistant",
+    "name": "豆包",
+    "nameEn": "Doubao",
+    "company": "字节跳动",
+    "companyEn": "ByteDance",
+    "description": "交互自然的综合型日常助手，覆盖拟真语音通话、写作润色、生图与音乐创作。",
+    "descriptionEn": "Everyday assistant featuring natural voice chat, writing help, search, image, and music creation.",
+    "url": "https://www.doubao.com/",
+    "icon": "doubao.webp",
+    "features": [
+      "多模态",
+      "联网搜索",
+      "深度思考",
+      "深度研究",
+      "图像生成",
+      "音乐生成",
+      "视频生成"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "yuanbao",
+    "categoryId": "chat_assistant",
+    "name": "元宝",
+    "nameEn": "Tencent Yuanbao",
+    "company": "腾讯",
+    "companyEn": "Tencent",
+    "description": "打通微信公众号等生态信源，适合中文长文解读、联网问答与深度思考。",
+    "descriptionEn": "Integrates WeChat ecosystem sources for Chinese search, long-document reading, and reasoning.",
+    "url": "https://yuanbao.tencent.com/",
+    "icon": "yuanbao.webp",
+    "features": [
+      "多模态",
+      "联网搜索",
+      "图像生成",
+      "深度思考"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "deepseek",
+    "categoryId": "chat_assistant",
+    "name": "DeepSeek",
+    "company": "深度求索",
+    "companyEn": "DeepSeek",
+    "description": "见长于复杂推理、数学推导与代码编写，兼顾联网检索与长文档解读。",
+    "descriptionEn": "Strong at multi-step reasoning, math, and coding alongside web search and document analysis.",
+    "url": "https://chat.deepseek.com/",
+    "icon": "deepseek.webp",
+    "features": [
+      "多模态",
+      "联网搜索",
+      "深度思考",
+      "深度研究",
+      "图像生成"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "kimi",
+    "categoryId": "chat_assistant",
+    "name": "Kimi",
+    "company": "月之暗面",
+    "companyEn": "Moonshot AI",
+    "description": "主打长文本与多文件关联精读，支持联网核查、学术检索与深度研究整理。",
+    "descriptionEn": "Built for long-context multi-file reading, cited web search, and structured deep research.",
+    "url": "https://www.kimi.com/",
+    "icon": "kimi.webp",
+    "features": [
+      "多模态",
+      "联网搜索",
+      "深度思考",
+      "深度研究"
     ],
     "status": "active",
     "addedAt": "2025-11-28",
@@ -161,68 +247,6 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "xai-chat",
-    "categoryId": "chat_assistant",
-    "name": "Grok",
-    "company": "SpaceXAI",
-    "description": "擅长实时资讯追踪与热点分析的多模态助手，支持深度推理、研究与生图。",
-    "descriptionEn": "Real-time news and reasoning assistant with deep research, multimodal chat, and image generation.",
-    "url": "https://grok.com/",
-    "icon": "xai.webp",
-    "features": [
-      "多模态",
-      "联网搜索",
-      "深度思考",
-      "深度研究",
-      "图像生成"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "yuanbao",
-    "categoryId": "chat_assistant",
-    "name": "腾讯元宝",
-    "nameEn": "Tencent Yuanbao",
-    "company": "腾讯",
-    "companyEn": "Tencent",
-    "description": "打通微信公众号等生态信源，适合中文长文解读、联网问答与深度思考。",
-    "descriptionEn": "Integrates WeChat ecosystem sources for Chinese search, long-document reading, and reasoning.",
-    "url": "https://yuanbao.tencent.com/",
-    "icon": "yuanbao.webp",
-    "features": [
-      "多模态",
-      "联网搜索",
-      "图像生成",
-      "深度思考"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "deepseek",
-    "categoryId": "chat_assistant",
-    "name": "DeepSeek",
-    "company": "深度求索",
-    "companyEn": "DeepSeek",
-    "description": "见长于复杂推理、数学推导与代码编写，兼顾联网检索与长文档解读。",
-    "descriptionEn": "Strong at multi-step reasoning, math, and coding alongside web search and document analysis.",
-    "url": "https://chat.deepseek.com/",
-    "icon": "deepseek.webp",
-    "features": [
-      "多模态",
-      "联网搜索",
-      "深度思考",
-      "深度研究",
-      "图像生成"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "wenxin",
     "categoryId": "chat_assistant",
     "name": "文心",
@@ -256,30 +280,6 @@
       "联网搜索",
       "深度思考",
       "图像生成"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "doubao",
-    "categoryId": "chat_assistant",
-    "name": "豆包",
-    "nameEn": "Doubao",
-    "company": "字节跳动",
-    "companyEn": "ByteDance",
-    "description": "交互自然的综合型日常助手，覆盖拟真语音通话、写作润色、生图与音乐创作。",
-    "descriptionEn": "Everyday assistant featuring natural voice chat, writing help, search, image, and music creation.",
-    "url": "https://www.doubao.com/",
-    "icon": "doubao.webp",
-    "features": [
-      "多模态",
-      "联网搜索",
-      "深度思考",
-      "深度研究",
-      "图像生成",
-      "音乐生成",
-      "视频生成"
     ],
     "status": "active",
     "addedAt": "2025-11-28",
@@ -550,6 +550,25 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "opencode",
+    "categoryId": "coding_assistant",
+    "name": "OpenCode",
+    "company": "Anomaly",
+    "description": "终端优先的开源多模型编程代理，覆盖桌面、IDE 扩展与 CLI，支持 iOS 扫码远控。",
+    "descriptionEn": "Terminal-first open-source coding agent across desktop, IDE extensions, and CLI with iOS QR remote control.",
+    "url": "https://opencode.ai/",
+    "icon": "opencode.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "IDE",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
     "id": "qoder",
     "categoryId": "coding_assistant",
     "name": "Qoder",
@@ -557,7 +576,8 @@
     "companyEn": "Alibaba",
     "description": "围绕需求规划到代码交付的代理式编程平台，覆盖桌面、IDE 与 CLI，支持手机接管。",
     "descriptionEn": "Spec-to-delivery agentic coding platform across desktop, IDE, and CLI with mobile app task handoff.",
-    "url": "https://qoder.com/",
+    "url": "https://qoder.cn/",
+    "urlEn": "https://qoder.com/",
     "icon": "qoder.webp",
     "features": [
       "Desktop",
@@ -567,6 +587,24 @@
     ],
     "status": "active",
     "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "kiro",
+    "categoryId": "coding_assistant",
+    "name": "Kiro",
+    "company": "AWS",
+    "description": "主打需求规约驱动开发的编程平台，覆盖 IDE、CLI、Web 与手机端云会话。",
+    "descriptionEn": "Spec-driven agentic coding platform across IDE, CLI, and web with cloud sessions from the mobile app.",
+    "url": "https://kiro.dev/",
+    "icon": "kiro.webp",
+    "features": [
+      "CLI",
+      "IDE",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
     "updatedAt": "2026-12-05"
   },
   {
@@ -606,32 +644,14 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "opencode",
-    "categoryId": "coding_assistant",
-    "name": "OpenCode",
-    "company": "Anomaly",
-    "description": "终端优先的开源多模型编程代理，覆盖桌面、IDE 扩展与 CLI，支持 iOS 扫码远控。",
-    "descriptionEn": "Terminal-first open-source coding agent across desktop, IDE extensions, and CLI with iOS QR remote control.",
-    "url": "https://opencode.ai/",
-    "icon": "opencode.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "IDE",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "minimax-code",
     "categoryId": "coding_assistant",
     "name": "MiniMax Code",
     "company": "MiniMax",
     "description": "专注本地工程开发与命令自动执行的编程代理，提供桌面与 CLI 端，支持手机接管任务。",
     "descriptionEn": "Local-first desktop and CLI coding agent for project automation with mobile task handoff.",
-    "url": "https://code.minimax.io/about",
+    "url": "https://agent.minimax.cn/",
+    "urlEn": "https://code.minimax.io/about",
     "icon": "minimax-code.webp",
     "features": [
       "Desktop",
@@ -640,7 +660,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "githubcopilot",
@@ -659,6 +679,44 @@
     ],
     "status": "active",
     "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "codebuddy",
+    "categoryId": "coding_assistant",
+    "name": "CodeBuddy",
+    "company": "腾讯云",
+    "companyEn": "Tencent Cloud",
+    "description": "贴合团队研发协同的编程代理，覆盖 IDE、CLI 与 Web，支持手机网页与企业微信跟进。",
+    "descriptionEn": "Team-oriented coding agent across IDE, CLI, and web with progress tracking via mobile web and WeCom.",
+    "url": "https://www.codebuddy.cn/",
+    "urlEn": "https://www.codebuddy.ai/",
+    "icon": "codebuddy.webp",
+    "features": [
+      "CLI",
+      "IDE",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "doubao-work",
+    "categoryId": "coding_assistant",
+    "name": "豆包工作",
+    "nameEn": "Doubao Work",
+    "company": "字节跳动",
+    "companyEn": "ByteDance",
+    "description": "面向日常办公与轻量开发的桌面端智能体，可处理本地文件、搭建网页并打通飞书协同。",
+    "descriptionEn": "Desktop agent for everyday office workflows, local file processing, web building, and Feishu collaboration.",
+    "url": "https://www.doubao.com/work",
+    "icon": "doubao-work.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
     "updatedAt": "2026-12-05"
   },
   {
@@ -688,7 +746,7 @@
     "companyEn": "Moonshot AI",
     "description": "依托长上下文检索与理解代码库的编程代理，覆盖桌面、IDE 与 CLI，支持手机网页接管。",
     "descriptionEn": "Long-context coding agent across desktop, IDE extensions, and CLI with mobile web task handoff.",
-    "url": "https://www.kimi.com/code/docs/",
+    "url": "https://www.kimi.com/code/",
     "icon": "kimi.webp",
     "features": [
       "Desktop",
@@ -698,7 +756,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "zcode",
@@ -720,25 +778,6 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "codebuddy",
-    "categoryId": "coding_assistant",
-    "name": "CodeBuddy",
-    "company": "腾讯云",
-    "companyEn": "Tencent Cloud",
-    "description": "贴合团队研发协同的编程代理，覆盖 IDE、CLI 与 Web，支持手机网页与企业微信跟进。",
-    "descriptionEn": "Team-oriented coding agent across IDE, CLI, and web with progress tracking via mobile web and WeCom.",
-    "url": "https://copilot.tencent.com/",
-    "icon": "codebuddy.webp",
-    "features": [
-      "CLI",
-      "IDE",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "trae",
     "categoryId": "coding_assistant",
     "name": "TRAE",
@@ -747,6 +786,7 @@
     "description": "集成 AI 原生 IDE 与命令行代理的开发平台，支持通过手机 App 随时派发开发任务。",
     "descriptionEn": "AI-native IDE and CLI coding environment supporting on-the-go task dispatch from its mobile app.",
     "url": "https://www.trae.cn/",
+    "urlEn": "https://www.trae.ai/",
     "icon": "trae.webp",
     "features": [
       "Desktop",
@@ -756,7 +796,7 @@
     ],
     "status": "active",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "devin",
@@ -773,42 +813,6 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "kiro",
-    "categoryId": "coding_assistant",
-    "name": "Kiro",
-    "company": "AWS",
-    "description": "主打需求规约驱动开发的编程平台，覆盖 IDE、CLI、Web 与手机端云会话。",
-    "descriptionEn": "Spec-driven agentic coding platform across IDE, CLI, and web with cloud sessions from the mobile app.",
-    "url": "https://kiro.dev/",
-    "icon": "kiro.webp",
-    "features": [
-      "CLI",
-      "IDE",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "qwen-code",
-    "categoryId": "coding_assistant",
-    "name": "Qwen Code",
-    "company": "阿里巴巴",
-    "companyEn": "Alibaba",
-    "description": "基于通义代码模型的开源编程代理，支持 CLI 与编辑器扩展及子代理协作。",
-    "descriptionEn": "Open-source coding agent for CLI and VS Code featuring subagent delegation and multi-model support.",
-    "url": "https://github.com/QwenLM/qwen-code",
-    "icon": "qwen.webp",
-    "features": [
-      "CLI",
-      "IDE"
-    ],
-    "status": "active",
-    "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
   },
   {
@@ -829,22 +833,22 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "doubao-work",
+    "id": "qwen-code",
     "categoryId": "coding_assistant",
-    "name": "豆包工作",
-    "nameEn": "Doubao Work",
-    "company": "字节跳动",
-    "companyEn": "ByteDance",
-    "description": "面向日常办公与轻量开发的桌面端智能体，可处理本地文件、搭建网页并打通飞书协同。",
-    "descriptionEn": "Desktop agent for everyday office workflows, local file processing, web building, and Feishu collaboration.",
-    "url": "https://www.doubao.com/work",
-    "icon": "doubao-work.webp",
+    "name": "Qwen Code",
+    "company": "阿里巴巴",
+    "companyEn": "Alibaba",
+    "description": "基于通义代码模型的开源编程代理，支持 CLI 与编辑器扩展及子代理协作。",
+    "descriptionEn": "Open-source coding agent for CLI and VS Code featuring subagent delegation and multi-model support.",
+    "url": "https://github.com/QwenLM/qwen-code",
+    "icon": "qwen.webp",
     "features": [
-      "Desktop"
+      "CLI",
+      "IDE"
     ],
-    "status": "active",
-    "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "status": "hidden",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "geminicli",
@@ -1119,6 +1123,135 @@
     "status": "hidden",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "orca",
+    "categoryId": "agent_development_environment",
+    "name": "Orca",
+    "nameEn": "Orca",
+    "company": "Stably AI",
+    "companyEn": "Stably AI",
+    "description": "在独立工作区并行运行多种编码智能体，集中管理终端、浏览器预览和代码改动。",
+    "descriptionEn": "Run coding agents in separate workspaces with integrated terminals, browser previews, and diff review.",
+    "url": "https://orca.dev/",
+    "icon": "orca.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "t3-code",
+    "categoryId": "agent_development_environment",
+    "name": "T3 Code",
+    "nameEn": "T3 Code",
+    "company": "T3 Tools",
+    "companyEn": "T3 Tools",
+    "description": "统一管理多种编码智能体的会话，支持独立工作区、代码差异审查和手机远程操作。",
+    "descriptionEn": "Manage coding-agent threads in one interface with independent worktrees, diff review, and mobile access.",
+    "url": "https://t3.codes/",
+    "icon": "t3-code.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "paradev",
+    "categoryId": "agent_development_environment",
+    "name": "Paradev",
+    "nameEn": "Paradev",
+    "company": "Paradev",
+    "companyEn": "Paradev",
+    "description": "在本地或云端为并行编码任务建立独立工作区，集中管理终端、预览和拉取请求。",
+    "descriptionEn": "Run coding agents in separate local or cloud workspaces with terminals, previews, and pull request review.",
+    "url": "https://paradev.com/",
+    "icon": "paradev.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "multica",
+    "categoryId": "agent_development_environment",
+    "name": "Multica",
+    "nameEn": "Multica",
+    "company": "Multica",
+    "companyEn": "Multica",
+    "description": "在共享看板上向编码智能体分派工单，连接团队机器执行，并在原任务中追踪进度。",
+    "descriptionEn": "Assign issues to coding agents on a shared board and track runs executed on connected machines.",
+    "url": "https://multica.ai/",
+    "icon": "multica.webp",
+    "features": [
+      "Desktop",
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "paseo",
+    "categoryId": "agent_development_environment",
+    "name": "Paseo",
+    "nameEn": "Paseo",
+    "company": "Paseo",
+    "companyEn": "Paseo",
+    "description": "在自有设备上并行运行不同编码智能体，支持独立工作区、改动审查和跨设备接续。",
+    "descriptionEn": "Run coding agents on your own machines with independent worktrees, diff review, and cross-device access.",
+    "url": "https://paseo.sh/",
+    "icon": "paseo.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "conductor",
+    "categoryId": "agent_development_environment",
+    "name": "Conductor",
+    "nameEn": "Conductor",
+    "company": "Conductor",
+    "companyEn": "Conductor",
+    "description": "支持在本地或云端并行运行编码智能体，队友可共享工作区、审查代码和提交改动。",
+    "descriptionEn": "Run coding agents in parallel across Mac and cloud workspaces with shared sessions and code review.",
+    "url": "https://www.conductor.build/",
+    "icon": "conductor.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "emdash-classic",
+    "categoryId": "agent_development_environment",
+    "name": "Emdash Classic",
+    "nameEn": "Emdash Classic",
+    "company": "General Action",
+    "companyEn": "General Action",
+    "description": "在本地或远程机器上并行运行编码智能体，支持导入工单、审查代码和查看构建检查。",
+    "descriptionEn": "Run coding agents locally or over SSH, bring in issue context, and review diffs, pull requests, and CI checks.",
+    "url": "https://emdash.com/classic",
+    "icon": "emdash-classic.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
   },
   {
     "id": "perplexity",
@@ -1483,9 +1616,9 @@
     "url": "https://www.aminer.cn/chat/share/671cf2fe5fc5be93b19f4e04",
     "icon": "aminer.webp",
     "features": [],
-    "status": "active",
+    "status": "hidden",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2026-12-07"
   },
   {
     "id": "paperscool",
@@ -1545,34 +1678,6 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "designarena",
-    "categoryId": "leader_board",
-    "name": "Design Arena",
-    "company": "Design Arena",
-    "description": "聚焦前端界面审美与交互代码生成的双盲对战榜，由真实用户投票统计各模型设计水准。",
-    "descriptionEn": "Crowdsourced blind head-to-head arena ranking models on UI aesthetics, web apps, and visual craft.",
-    "url": "https://www.designarena.ai/",
-    "icon": "designarena.webp",
-    "features": [],
-    "status": "hidden",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "lmsys",
-    "categoryId": "leader_board",
-    "name": "LMArena",
-    "company": "LMSYS",
-    "description": "广受参考的大模型匿名双盲对战平台，汇集真实用户成对投票计算文本、编程与视觉 Elo 排名。",
-    "descriptionEn": "Crowdsourced blind comparison arena computing Elo leaderboards across chat, coding, and vision.",
-    "url": "https://lmarena.ai/",
-    "icon": "lmsys.webp",
-    "features": [],
-    "status": "hidden",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "livebench",
     "categoryId": "leader_board",
     "name": "LiveBench",
@@ -1597,6 +1702,34 @@
     "icon": "superclueai.webp",
     "features": [],
     "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "designarena",
+    "categoryId": "leader_board",
+    "name": "Design Arena",
+    "company": "Design Arena",
+    "description": "聚焦前端界面审美与交互代码生成的双盲对战榜，由真实用户投票统计各模型设计水准。",
+    "descriptionEn": "Crowdsourced blind head-to-head arena ranking models on UI aesthetics, web apps, and visual craft.",
+    "url": "https://www.designarena.ai/",
+    "icon": "designarena.webp",
+    "features": [],
+    "status": "hidden",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "lmsys",
+    "categoryId": "leader_board",
+    "name": "LMArena",
+    "company": "LMSYS",
+    "description": "广受参考的大模型匿名双盲对战平台，汇集真实用户成对投票计算文本、编程与视觉 Elo 排名。",
+    "descriptionEn": "Crowdsourced blind comparison arena computing Elo leaderboards across chat, coding, and vision.",
+    "url": "https://lmarena.ai/",
+    "icon": "lmsys.webp",
+    "features": [],
+    "status": "hidden",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
   },
@@ -2668,134 +2801,5 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "orca",
-    "categoryId": "agent_development_environment",
-    "name": "Orca",
-    "nameEn": "Orca",
-    "company": "Stably AI",
-    "companyEn": "Stably AI",
-    "description": "在独立工作区并行运行多种编码智能体，集中管理终端、浏览器预览和代码改动。",
-    "descriptionEn": "Run coding agents in separate workspaces with integrated terminals, browser previews, and diff review.",
-    "url": "https://orca.dev/",
-    "icon": "orca.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "t3-code",
-    "categoryId": "agent_development_environment",
-    "name": "T3 Code",
-    "nameEn": "T3 Code",
-    "company": "T3 Tools",
-    "companyEn": "T3 Tools",
-    "description": "统一管理多种编码智能体的会话，支持独立工作区、代码差异审查和手机远程操作。",
-    "descriptionEn": "Manage coding-agent threads in one interface with independent worktrees, diff review, and mobile access.",
-    "url": "https://t3.codes/",
-    "icon": "t3-code.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "paradev",
-    "categoryId": "agent_development_environment",
-    "name": "Paradev",
-    "nameEn": "Paradev",
-    "company": "Paradev",
-    "companyEn": "Paradev",
-    "description": "在本地或云端为并行编码任务建立独立工作区，集中管理终端、预览和拉取请求。",
-    "descriptionEn": "Run coding agents in separate local or cloud workspaces with terminals, previews, and pull request review.",
-    "url": "https://paradev.com/",
-    "icon": "paradev.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "multica",
-    "categoryId": "agent_development_environment",
-    "name": "Multica",
-    "nameEn": "Multica",
-    "company": "Multica",
-    "companyEn": "Multica",
-    "description": "在共享看板上向编码智能体分派工单，连接团队机器执行，并在原任务中追踪进度。",
-    "descriptionEn": "Assign issues to coding agents on a shared board and track runs executed on connected machines.",
-    "url": "https://multica.ai/",
-    "icon": "multica.webp",
-    "features": [
-      "Desktop",
-      "CLI"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "paseo",
-    "categoryId": "agent_development_environment",
-    "name": "Paseo",
-    "nameEn": "Paseo",
-    "company": "Paseo",
-    "companyEn": "Paseo",
-    "description": "在自有设备上并行运行不同编码智能体，支持独立工作区、改动审查和跨设备接续。",
-    "descriptionEn": "Run coding agents on your own machines with independent worktrees, diff review, and cross-device access.",
-    "url": "https://paseo.sh/",
-    "icon": "paseo.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "conductor",
-    "categoryId": "agent_development_environment",
-    "name": "Conductor",
-    "nameEn": "Conductor",
-    "company": "Conductor",
-    "companyEn": "Conductor",
-    "description": "支持在本地或云端并行运行编码智能体，队友可共享工作区、审查代码和提交改动。",
-    "descriptionEn": "Run coding agents in parallel across Mac and cloud workspaces with shared sessions and code review.",
-    "url": "https://www.conductor.build/",
-    "icon": "conductor.webp",
-    "features": [
-      "Desktop",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "emdash-classic",
-    "categoryId": "agent_development_environment",
-    "name": "Emdash Classic",
-    "nameEn": "Emdash Classic",
-    "company": "General Action",
-    "companyEn": "General Action",
-    "description": "在本地或远程机器上并行运行编码智能体，支持导入工单、审查代码和查看构建检查。",
-    "descriptionEn": "Run coding agents locally or over SSH, bring in issue context, and review diffs, pull requests, and CI checks.",
-    "url": "https://emdash.com/classic",
-    "icon": "emdash-classic.webp",
-    "features": [
-      "Desktop"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
   }
 ]

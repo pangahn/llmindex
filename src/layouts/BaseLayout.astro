@@ -10,6 +10,7 @@ interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -19,6 +20,7 @@ const {
   title,
   description = site.displayDescription,
   canonicalPath = '/',
+  noindex = false,
   jsonLd,
 } = Astro.props;
 
@@ -71,10 +73,18 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
     <meta name="description" content={description} />
     <meta name="keywords" content={site.displayKeywords.join(', ')} />
     <meta name="author" content={site.displayAuthor} />
-    <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
-    <link rel="alternate" hreflang="en" href={enAlternateUrl} />
-    <link rel="alternate" hreflang="x-default" href={zhAlternateUrl} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonicalUrl} />
+          <link rel="alternate" hreflang="zh-CN" href={zhAlternateUrl} />
+          <link rel="alternate" hreflang="en" href={enAlternateUrl} />
+          <link rel="alternate" hreflang="x-default" href={zhAlternateUrl} />
+        </>
+      )
+    }
 
     <!-- Icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -162,21 +172,6 @@ const loadKofi = Boolean(site.kofi?.enabled && site.kofi.username);
         } catch (e) {}
       };
     </script>
-
-    {
-      site.analytics.baiduId && (
-        <script is:inline define:vars={{ baiduId: site.analytics.baiduId }}>
-          window._hmt = window._hmt || [];
-          (function () {
-            var hm = document.createElement('script');
-            hm.async = true;
-            hm.src = 'https://hm.baidu.com/hm.js?' + baiduId;
-            var s = document.getElementsByTagName('script')[0];
-            if (s && s.parentNode) s.parentNode.insertBefore(hm, s);
-          })();
-        </script>
-      )
-    }
   </head>
   <body class="min-h-screen flex flex-col selection:bg-neutral-900 selection:text-white dark:selection:bg-neutral-100 dark:selection:text-neutral-900">
     <slot />

@@ -38,7 +38,7 @@ const itemListLd = {
     '@type': 'ListItem',
     position: idx + 1,
     name: item.displayName,
-    url: item.url,
+    url: item.displayUrl,
     ...(item.displayDescription ? { description: item.displayDescription } : {}),
   })),
 };
@@ -51,7 +51,7 @@ const latestDate = categories
   .filter(Boolean)
   .sort()
   .at(-1);
-const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
+const latestUpdated = latestDate ? latestDate.slice(0, 10) : '2026-12-07';
 ---
 
 <BaseLayout site={site} locale={locale} canonicalPath={canonicalPath} jsonLd={itemListLd}>
@@ -127,7 +127,7 @@ const latestMonth = latestDate ? latestDate.slice(0, 7) : '2026-12';
         </h1>
 
         <div class="shrink-0 self-end text-xs text-neutral-400 dark:text-neutral-500">
-          {t.heroStats(totalActiveItems, categories.length, latestMonth)}
+          {t.heroStats(totalActiveItems, categories.length, latestUpdated)}
         </div>
       </div>
     </section>

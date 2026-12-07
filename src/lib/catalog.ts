@@ -41,6 +41,7 @@ export interface ResolvedItem extends Item {
   displayName: string;
   displayCompany: string;
   displayDescription: string;
+  displayUrl: string;
   iconUrl: string;
   watermarkIconUrl: string;
   outboundUrl: string;
@@ -162,14 +163,16 @@ export function getActiveCatalog(locale: Locale = 'zh'): ActiveCatalog {
     const displayName = isEn && item.nameEn ? item.nameEn : item.name;
     const displayCompany = isEn && item.companyEn ? item.companyEn : item.company;
     const displayDescription = isEn && item.descriptionEn ? item.descriptionEn : item.description;
+    const displayUrl = isEn && item.urlEn ? item.urlEn : item.url;
     const resolved: ResolvedItem = {
       ...item,
       displayName,
       displayCompany,
       displayDescription,
+      displayUrl,
       iconUrl: resolveIconUrl(item.icon),
       watermarkIconUrl: resolveIconUrl(resolveCompanyWatermarkFilename(item)),
-      outboundUrl: buildOutboundUrl(item.url, site.utm),
+      outboundUrl: buildOutboundUrl(displayUrl, site.utm),
       initial: Array.from(displayName.trim())[0]?.toUpperCase() || 'A',
     };
     const bucket = itemsByCategory.get(item.categoryId);

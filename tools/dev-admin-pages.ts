@@ -783,10 +783,6 @@ export function renderSitePage(): string {
             <label for="f-ga4">Google Analytics 4 ID（ga4Id）</label>
             <input id="f-ga4" type="text" placeholder="G-XXXXXXXXXX" />
           </div>
-          <div class="field">
-            <label for="f-baidu">百度统计 ID（baiduId）</label>
-            <input id="f-baidu" type="text" placeholder="可选" />
-          </div>
         </div>
       </section>
     </form>
@@ -823,7 +819,6 @@ export function renderSitePage(): string {
       adsTop: document.getElementById('f-ads-top'),
       adsMid: document.getElementById('f-ads-mid'),
       ga4: document.getElementById('f-ga4'),
-      baidu: document.getElementById('f-baidu'),
     };
 
     let catalogHash = '';
@@ -908,7 +903,6 @@ export function renderSitePage(): string {
         },
         analytics: {
           ga4Id: el.ga4.value.trim(),
-          baiduId: el.baidu.value.trim(),
         },
       };
     }
@@ -932,7 +926,6 @@ export function renderSitePage(): string {
       el.adsTop.value = site.adsense?.slots?.topBanner ?? '';
       el.adsMid.value = site.adsense?.slots?.midList ?? '';
       el.ga4.value = site.analytics?.ga4Id ?? '';
-      el.baidu.value = site.analytics?.baiduId ?? '';
       keywords = Array.isArray(site.keywords) ? [...site.keywords] : [];
       keywordsEn = Array.isArray(site.keywordsEn) ? [...site.keywordsEn] : [];
       renderKeywords();

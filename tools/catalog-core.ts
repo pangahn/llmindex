@@ -67,7 +67,6 @@ export function canonicalizeSite(site: SiteConfig): SiteConfig {
     },
     analytics: {
       ga4Id: parsed.analytics.ga4Id,
-      baiduId: parsed.analytics.baiduId,
     },
     ...(parsed.kofi
       ? {
@@ -107,6 +106,7 @@ export function canonicalizeItem(item: Item): Item {
     description: (item.description ?? '').trim(),
     ...(item.descriptionEn?.trim() ? { descriptionEn: item.descriptionEn.trim() } : {}),
     url: stripUtmParams(item.url),
+    ...(item.urlEn?.trim() ? { urlEn: stripUtmParams(item.urlEn.trim()) } : {}),
     icon: item.icon.trim().toLowerCase(),
     features: Array.from(new Set((item.features ?? []).map((f) => f.trim()).filter(Boolean))),
     status: item.status,
