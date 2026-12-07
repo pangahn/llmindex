@@ -6,6 +6,7 @@ import { devAdminPlugin } from './tools/dev-admin-plugin';
 export default defineConfig({
   site: 'https://llmindex.link',
   output: 'static',
+  trailingSlash: 'always',
   devToolbar: {
     enabled: false,
   },

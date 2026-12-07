@@ -1,7 +1,8 @@
 export type Locale = 'zh' | 'en';
 
 export function localePath(path: string, locale: Locale): string {
-  const normalized = path.startsWith('/') ? path : `/${path}`;
+  const withLeading = path.startsWith('/') ? path : `/${path}`;
+  const normalized = withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
   if (locale === 'zh') return normalized;
   return normalized === '/' ? '/en/' : `/en${normalized}`;
 }
