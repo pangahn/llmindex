@@ -2837,5 +2837,51 @@
     ],
     "status": "active",
     "addedAt": "2026-12-08"
+  },
+  {
+    "id": "mercor",
+    "categoryId": "leader_board",
+    "name": "Mercor",
+    "company": "Mercor",
+    "description": "由行业专家构建的 APEX 评测榜单，评估大模型在金融、法律、咨询与医疗等真实专业任务的表现。",
+    "descriptionEn": "Expert-crafted APEX benchmark evaluating AI models on real-world professional tasks across finance, law, and consulting.",
+    "url": "https://www.mercor.com/",
+    "icon": "mercor.webp",
+    "features": [],
+    "status": "active",
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "voido",
+    "categoryId": "agent_development_environment",
+    "name": "Voido",
+    "nameEn": "Voido",
+    "company": "Void Vision",
+    "companyEn": "Void Vision",
+    "description": "面向 macOS 的本地优先智能体工作台，在独立工作区并行调度编码代理并整合任务、笔记与画布。",
+    "descriptionEn": "Local-first macOS workspace for running coding agents in parallel worktrees alongside tasks, notes, and canvas.",
+    "url": "https://voido.ai/",
+    "icon": "voido.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-12"
+  },
+  {
+    "id": "orkas",
+    "categoryId": "coding_assistant",
+    "name": "Orkas",
+    "company": "粟雨科技",
+    "companyEn": "Graindrop Limited",
+    "description": "开源本地多智能体桌面应用，由指挥官协调 Claude Code、Codex 等代理交付可审阅的代码改动。",
+    "descriptionEn": "Open-source local desktop app coordinating Claude Code, Codex, and specialist agents for reviewable code changes.",
+    "url": "https://orkas.ai/",
+    "icon": "orkas.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-19"
   }
 ]
