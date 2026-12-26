@@ -2883,5 +2883,20 @@
     ],
     "status": "active",
     "addedAt": "2026-12-19"
+  },
+  {
+    "id": "muse-code",
+    "categoryId": "coding_assistant",
+    "name": "Muse Code",
+    "company": "Meta",
+    "description": "面向终端与 CI 的编程代理，基于 Muse 模型，支持多代理并行、沙箱审批与多模态生成。",
+    "descriptionEn": "Terminal and CI coding agent built for Muse models, with parallel agents, OS sandboxing, workflows, and media tools.",
+    "url": "https://dev.meta.ai/products/muse-code",
+    "icon": "muse.webp",
+    "features": [
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-26"
   }
 ]
