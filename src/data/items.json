@@ -839,8 +839,8 @@
     "categoryId": "coding_assistant",
     "name": "Grok Build",
     "company": "SpaceX",
-    "description": "原 Cursor 升级的多端编程代理，覆盖桌面、CLI 与 Web，支持 iOS 远控。",
-    "descriptionEn": "Multi-surface coding agent (formerly Cursor) spanning desktop, CLI, and web with iOS remote control.",
+    "description": "面向团队协作的多端编程代理，覆盖桌面、CLI、Web 与云端代理，支持 iOS 远控。",
+    "descriptionEn": "Multi-surface coding agent for teams spanning desktop, CLI, web, and cloud agents with iOS remote control.",
     "url": "https://grok.com/product/build",
     "icon": "xai.webp",
     "features": [
@@ -850,7 +850,23 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "cursor",
+    "categoryId": "coding_assistant",
+    "name": "Cursor",
+    "company": "Anysphere Inc.",
+    "description": "基于 VS Code 打造的原生代码编辑器，支持全库检索、跨文件改写与代理执行。",
+    "descriptionEn": "VS Code-based AI code editor featuring semantic codebase indexing, multi-file edits, and agent mode.",
+    "url": "https://cursor.com/",
+    "icon": "cursor.webp",
+    "features": [
+      "IDE"
+    ],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2027-01-01"
   },
   {
     "id": "deepseek-harness",
@@ -1101,22 +1117,6 @@
     "icon": "geminicli.webp",
     "features": [
       "CLI"
-    ],
-    "status": "hidden",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "cursor",
-    "categoryId": "coding_assistant",
-    "name": "Cursor",
-    "company": "Anysphere Inc.",
-    "description": "基于 VS Code 打造的原生代码编辑器，支持全库检索、跨文件改写与代理执行。",
-    "descriptionEn": "VS Code-based AI code editor featuring semantic codebase indexing, multi-file edits, and agent mode.",
-    "url": "https://www.cursor.com/",
-    "icon": "cursor.webp",
-    "features": [
-      "IDE"
     ],
     "status": "hidden",
     "addedAt": "2025-11-28",
