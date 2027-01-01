@@ -78,23 +78,6 @@
     "updatedAt": "2026-12-05"
   },
   {
-    "id": "meta-muse",
-    "categoryId": "chat_assistant",
-    "name": "Muse",
-    "company": "Meta",
-    "description": "运行于云端虚拟机的个人智能体，可自主操作网页、整理信息与管理日程。",
-    "descriptionEn": "Personal agent running in a cloud VM to browse sites, organize info, and manage schedules.",
-    "url": "https://muse.ai/",
-    "icon": "muse.webp",
-    "features": [
-      "智能体",
-      "联网搜索"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "qianwen",
     "categoryId": "chat_assistant",
     "name": "千问",
@@ -493,6 +476,235 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "meta-muse",
+    "categoryId": "personal_assistant",
+    "name": "Muse",
+    "company": "Meta",
+    "description": "可自定义助理身份与个性，通过 App 或 WhatsApp 持续对话并安排旅行和家庭事务。",
+    "descriptionEn": "Customizable personal AI agent via app or WhatsApp that proactively plans travel and manages family errands.",
+    "url": "https://muse.ai/",
+    "icon": "muse.webp",
+    "features": [
+      "智能体",
+      "联网搜索",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "openai-dot",
+    "categoryId": "personal_assistant",
+    "name": "dot",
+    "company": "OpenAI",
+    "description": "ChatGPT 内置个人助理，持续跟进邮件、会议承诺与账单变化，在云端电脑代办任务。",
+    "descriptionEn": "Built into ChatGPT to track emails, meeting commitments, and bill changes while handling tasks on a cloud computer.",
+    "url": "https://chatgpt.com/dots/home",
+    "urlEn": "https://openai.com/index/introducing-dots/",
+    "icon": "openai-dot.webp",
+    "features": [
+      "智能体",
+      "联网搜索"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "grok-bot",
+    "categoryId": "personal_assistant",
+    "name": "Grok Bot",
+    "company": "xAI",
+    "description": "xAI 云端个人助手，配备独立运行电脑，可根据日程或应用事件在后台自动执行任务。",
+    "descriptionEn": "xAI cloud bot with its own dedicated computer that automatically executes background tasks from schedules or app events.",
+    "url": "https://grok.com/product/bot",
+    "icon": "grok-bot.webp",
+    "features": [
+      "智能体",
+      "联网搜索"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "instinct-ai",
+    "categoryId": "personal_assistant",
+    "name": "Instinct",
+    "company": "Instinct",
+    "description": "通过短信或电话即可委托的个人助理，支持餐厅预订、出行安排与购物并持续跟进结果。",
+    "descriptionEn": "AI personal assistant you can text or call to delegate restaurant bookings, travel plans, and shopping with ongoing follow-ups.",
+    "url": "https://instinct.com/",
+    "icon": "instinct.webp",
+    "features": [
+      "智能体",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "gemini-agent",
+    "categoryId": "personal_assistant",
+    "name": "Gemini Agent",
+    "company": "Google",
+    "description": "Gemini 内置个人助理，在持续对话中跟进邮件与日程变化，协调处理跨应用生活事务。",
+    "descriptionEn": "Proactive Gemini assistant that tracks email and calendar changes in ongoing conversations to coordinate cross-app life tasks.",
+    "url": "https://gemini.google.com/agent",
+    "icon": "gemini.webp",
+    "features": [
+      "智能体",
+      "多模态",
+      "联网搜索"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "manus-cue",
+    "categoryId": "personal_assistant",
+    "name": "Cue",
+    "company": "Manus",
+    "description": "Manus 推出的独立个人代理，可配置专属邮箱、电话与电脑，支持长期委托后台办事。",
+    "descriptionEn": "Standalone personal AI agent from Manus with its own email, phone number, and cloud computer for ongoing delegated tasks.",
+    "url": "https://cue.im/",
+    "icon": "cue.webp",
+    "features": [
+      "智能体",
+      "联网搜索"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "poke",
+    "categoryId": "personal_assistant",
+    "name": "Poke",
+    "company": "Cognition",
+    "description": "Cognition 推出的消息型个人助理，通过短信或聊天应用管理邮箱与会议并主动跟进待办。",
+    "descriptionEn": "Messaging-first personal assistant by Cognition that manages email and meetings over text or chat with proactive reminders.",
+    "url": "https://poke.com/",
+    "icon": "poke.webp",
+    "features": [
+      "智能体",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "xiaodou",
+    "categoryId": "personal_assistant",
+    "name": "小豆",
+    "nameEn": "Xiaodou",
+    "company": "字节跳动",
+    "companyEn": "ByteDance",
+    "description": "豆包旗下独立个人助理 App，可记住日常安排，跟进购物售后、预约电话与待办事项。",
+    "descriptionEn": "Standalone personal assistant app from ByteDance that remembers daily plans and follows up on shopping support, booking calls, and to-dos.",
+    "url": "https://apps.apple.com/cn/app/id6815582077",
+    "icon": "xiaodou.webp",
+    "features": [
+      "智能体",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "qianwen-go",
+    "categoryId": "personal_assistant",
+    "name": "千问 Go！",
+    "nameEn": "Qianwen Go!",
+    "company": "阿里巴巴",
+    "companyEn": "Alibaba",
+    "description": "千问内置个人助理，可持续跟踪价格与出行变化，调用阿里生态服务处理订单和售后。",
+    "descriptionEn": "Built-in Qianwen personal agent that monitors price and travel changes and invokes Alibaba ecosystem services for orders and after-sales.",
+    "url": "https://www.qianwen.com/",
+    "icon": "qianwen-go.webp",
+    "features": [
+      "智能体",
+      "联网搜索",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "lingguang",
+    "categoryId": "personal_assistant",
+    "name": "灵光",
+    "nameEn": "Lingguang",
+    "company": "蚂蚁集团",
+    "companyEn": "Ant Group",
+    "description": "蚂蚁集团推出的独立个人助理 App，通过「帮我管」拆解长期目标，持续监测进展并提醒。",
+    "descriptionEn": "Ant Group personal assistant app whose management mode breaks down long-term goals, tracks progress continuously, and sends reminders.",
+    "url": "https://www.lingguang.com/",
+    "icon": "lingguang.webp",
+    "features": [
+      "智能体",
+      "多模态",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "today-ai",
+    "categoryId": "personal_assistant",
+    "name": "Today AI",
+    "company": "Today AI",
+    "description": "独立个人助理 App，围绕个人偏好安排每日计划，持续跟踪学习、健康与工作进度。",
+    "descriptionEn": "Personal assistant app that builds daily schedules around your preferences and continuously tracks study, health, and work progress.",
+    "url": "https://todayai.cn/",
+    "icon": "today-ai.webp",
+    "features": [
+      "智能体",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "tencent-xiaoyuan",
+    "categoryId": "personal_assistant",
+    "name": "小元",
+    "nameEn": "Xiaoyuan",
+    "company": "腾讯元宝",
+    "companyEn": "Tencent Yuanbao",
+    "description": "腾讯元宝旗下独立个人助理 App，结合历史偏好安排出行与餐饮，协助管理会议和待办。",
+    "descriptionEn": "Standalone personal assistant app from Tencent Yuanbao that plans travel and dining from past preferences while managing meetings and to-dos.",
+    "url": "https://xy.tencent.com/",
+    "icon": "xiaoyuan.webp",
+    "features": [
+      "智能体",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "claude-duet",
+    "categoryId": "personal_assistant",
+    "name": "Claude Duet",
+    "company": "Anthropic",
+    "description": "Anthropic 主动式个人助理，推送晨报并在云端电脑后台处理邮件、日程与跨应用事务。",
+    "descriptionEn": "Proactive Anthropic personal AI agent that sends morning briefs and runs cross-app tasks in a cloud computer.",
+    "url": "https://claude.com/product/claude-duet",
+    "icon": "claude-duet.webp",
+    "features": [
+      "智能体",
+      "联网搜索",
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
     "id": "claude-code",
     "categoryId": "coding_assistant",
     "name": "Claude Code",
@@ -533,7 +745,7 @@
   {
     "id": "google-antigravity",
     "categoryId": "coding_assistant",
-    "name": "Google Antigravity",
+    "name": "Antigravity",
     "company": "Google",
     "description": "面向复杂研发任务的多智能体开发平台，覆盖桌面、IDE、CLI、Web 及手机网页远控。",
     "descriptionEn": "Agent-first development platform across desktop, IDE, CLI, and web with mobile handoff for local and cloud tasks.",
@@ -547,7 +759,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-01"
   },
   {
     "id": "opencode",
@@ -588,6 +800,21 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-07"
+  },
+  {
+    "id": "pi",
+    "categoryId": "coding_assistant",
+    "name": "Pi",
+    "company": "Earendil",
+    "description": "极简可扩展的开源终端编程代理，支持 40+ 模型提供商，通过扩展、技能与包定制工作流。",
+    "descriptionEn": "Minimal, malleable open-source terminal coding agent supporting 40+ model providers, extensible via extensions, skills, and packages.",
+    "url": "https://pi.dev/",
+    "icon": "pi.webp",
+    "features": [
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
   },
   {
     "id": "kiro",
@@ -702,24 +929,6 @@
     "updatedAt": "2027-01-01"
   },
   {
-    "id": "doubao-work",
-    "categoryId": "coding_assistant",
-    "name": "豆包工作",
-    "nameEn": "Doubao Work",
-    "company": "字节跳动",
-    "companyEn": "ByteDance",
-    "description": "面向日常办公与轻量开发的桌面端智能体，可处理本地文件、搭建网页并打通飞书协同。",
-    "descriptionEn": "Desktop agent for everyday office workflows, local file processing, web building, and Feishu collaboration.",
-    "url": "https://www.doubao.com/work",
-    "icon": "doubao-work.webp",
-    "features": [
-      "Desktop"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "kilo-code",
     "categoryId": "coding_assistant",
     "name": "Kilo",
@@ -831,6 +1040,37 @@
     "status": "active",
     "addedAt": "2026-12-05",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "muse-code",
+    "categoryId": "coding_assistant",
+    "name": "Muse Code",
+    "company": "Meta",
+    "description": "面向终端与 CI 的编程代理，基于 Muse 模型，支持多代理并行、沙箱审批与多模态生成。",
+    "descriptionEn": "Terminal and CI coding agent built for Muse models, with parallel agents, OS sandboxing, workflows, and media tools.",
+    "url": "https://dev.meta.ai/products/muse-code",
+    "icon": "muse.webp",
+    "features": [
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-26"
+  },
+  {
+    "id": "orkas",
+    "categoryId": "coding_assistant",
+    "name": "Orkas",
+    "company": "粟雨科技",
+    "companyEn": "Graindrop Limited",
+    "description": "开源本地多智能体桌面应用，由指挥官协调 Claude Code、Codex 等代理交付可审阅的代码改动。",
+    "descriptionEn": "Open-source local desktop app coordinating Claude Code, Codex, and specialist agents for reviewable code changes.",
+    "url": "https://orkas.ai/",
+    "icon": "orkas.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-19"
   },
   {
     "id": "qwen-code",
@@ -1125,6 +1365,133 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "qwenwork",
+    "categoryId": "personal_office",
+    "name": "千问办公",
+    "nameEn": "QwenWork",
+    "company": "阿里巴巴",
+    "companyEn": "Alibaba",
+    "description": "支持网页与桌面端的 AI 办公助手，可整理资料、操作电脑与生成文档，并联动钉钉处理任务。",
+    "descriptionEn": "Web and desktop AI office assistant for organizing materials, operating your computer, and handling tasks in DingTalk.",
+    "url": "https://qwenwork.cn/app",
+    "icon": "qwenwork.webp",
+    "features": [
+      "智能体",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "workbuddy",
+    "categoryId": "personal_office",
+    "name": "WorkBuddy",
+    "company": "腾讯",
+    "companyEn": "Tencent",
+    "description": "面向日常办公的桌面 AI 智能体，可管理项目资料并调用工具分步完成文件整理与报告撰写。",
+    "descriptionEn": "Desktop AI agent for everyday office work that organizes project files and writes reports step by step.",
+    "url": "https://www.workbuddy.cn/",
+    "urlEn": "https://www.workbuddy.ai/",
+    "icon": "workbuddy.webp",
+    "features": [
+      "智能体",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "doubao-work",
+    "categoryId": "personal_office",
+    "name": "豆包工作",
+    "nameEn": "Doubao Work",
+    "company": "字节跳动",
+    "companyEn": "ByteDance",
+    "description": "面向日常办公的桌面智能体，可处理本地文件、制作表格与演示文稿，并结合飞书资料撰写报告。",
+    "descriptionEn": "Desktop office agent for processing local files, building spreadsheets and slides, and writing reports with Feishu docs.",
+    "url": "https://www.doubao.com/work",
+    "icon": "doubao-work.webp",
+    "features": [
+      "智能体",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "dumate",
+    "categoryId": "personal_office",
+    "name": "百度搭子",
+    "nameEn": "DuMate",
+    "company": "百度",
+    "companyEn": "Baidu",
+    "description": "桌面端 AI 办公助手，可操作本地文件与浏览器，整理 Excel 数据并生成演示文稿。",
+    "descriptionEn": "Desktop AI office assistant that works across local files and browsers to organize Excel data and create presentations.",
+    "url": "https://www.dumate.cn/",
+    "icon": "dumate.webp",
+    "features": [
+      "智能体",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "kimi-work",
+    "categoryId": "personal_office",
+    "name": "Kimi Work",
+    "company": "月之暗面",
+    "companyEn": "Moonshot AI",
+    "description": "面向知识工作者的桌面智能体，可读写本地文件与操作浏览器，支持多智能体协作和定时任务。",
+    "descriptionEn": "Desktop agent for knowledge workers that reads local files, operates the browser, and supports multi-agent workflows and scheduled tasks.",
+    "url": "https://www.kimi.com/products/kimi-work",
+    "icon": "kimi.webp",
+    "features": [
+      "智能体",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "manus",
+    "categoryId": "personal_office",
+    "name": "Manus",
+    "company": "Manus",
+    "description": "通用任务执行智能体，可通过浏览器与桌面工具查找文件、收集资料并自主撰写调研报告。",
+    "descriptionEn": "General-purpose action agent that uses browser and desktop tools to locate files, gather information, and write research reports.",
+    "url": "https://manus.im/",
+    "icon": "manus.webp",
+    "features": [
+      "智能体",
+      "联网搜索",
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
+    "id": "autoclaw",
+    "categoryId": "personal_office",
+    "name": "AutoClaw",
+    "company": "智谱 AI",
+    "companyEn": "Zhipu AI",
+    "description": "本地运行的 AI 办公智能体，支持通过飞书等通讯工具派发任务，并内置可扩展技能库。",
+    "descriptionEn": "Local AI office agent that accepts tasks via Feishu and other messaging apps with extensible skills.",
+    "url": "https://autoclaw.zhipuai.cn/",
+    "icon": "autoclaw.webp",
+    "features": [
+      "智能体",
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": "orca",
     "categoryId": "agent_development_environment",
     "name": "Orca",
@@ -1252,6 +1619,59 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05"
+  },
+  {
+    "id": "synara",
+    "categoryId": "agent_development_environment",
+    "name": "Synara",
+    "nameEn": "Synara",
+    "company": "Synara",
+    "companyEn": "Synara",
+    "description": "开源本地优先的编码智能体工作台，支持独立工作区并行运行、代码差异审查与跨设备远程操控。",
+    "descriptionEn": "Open-source local-first ADE for running coding agents in parallel Git worktrees with diff review and remote control.",
+    "url": "https://trysynara.com/",
+    "icon": "synara.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "traycer",
+    "categoryId": "agent_development_environment",
+    "name": "Traycer",
+    "nameEn": "Traycer",
+    "company": "Traycer",
+    "companyEn": "Traycer",
+    "description": "开源桌面端智能体开发工作台，主打先规划规约再交由多种编码代理在独立工作区并行执行。",
+    "descriptionEn": "Open-source ADE focused on shared specs and parallel execution across coding agents with isolated worktrees.",
+    "url": "https://traycer.ai/",
+    "icon": "traycer.webp",
+    "features": [
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-08"
+  },
+  {
+    "id": "voido",
+    "categoryId": "agent_development_environment",
+    "name": "Voido",
+    "nameEn": "Voido",
+    "company": "Void Vision",
+    "companyEn": "Void Vision",
+    "description": "面向 macOS 的本地优先智能体工作台，在独立工作区并行调度编码代理并整合任务、笔记与画布。",
+    "descriptionEn": "Local-first macOS workspace for running coding agents in parallel worktrees alongside tasks, notes, and canvas.",
+    "url": "https://voido.ai/",
+    "icon": "voido.webp",
+    "features": [
+      "Desktop"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-12"
   },
   {
     "id": "perplexity",
@@ -1605,6 +2025,21 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "paperscool",
+    "categoryId": "academic_research",
+    "name": "Papers Cool",
+    "company": "科学空间",
+    "companyEn": "Spaces",
+    "description": "对中文读者友好的 arXiv 每日论文速览站，支持按学科订阅预印本并一键生成结构化摘要。",
+    "descriptionEn": "Clean daily arXiv reader offering category feeds, bilingual friendliness, and instant AI paper summaries.",
+    "url": "https://papers.cool/",
+    "icon": "paperscool.webp",
+    "features": [],
+    "status": "active",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
+  },
+  {
     "id": "aminer",
     "categoryId": "academic_research",
     "name": "AMiner",
@@ -1619,21 +2054,6 @@
     "status": "hidden",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-07"
-  },
-  {
-    "id": "paperscool",
-    "categoryId": "academic_research",
-    "name": "Papers Cool",
-    "company": "科学空间",
-    "companyEn": "Spaces",
-    "description": "对中文读者友好的 arXiv 每日论文速览站，支持按学科订阅预印本并一键生成结构化摘要。",
-    "descriptionEn": "Clean daily arXiv reader offering category feeds, bilingual friendliness, and instant AI paper summaries.",
-    "url": "https://papers.cool/",
-    "icon": "paperscool.webp",
-    "features": [],
-    "status": "active",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
   },
   {
     "id": "google-leanabout",
@@ -1717,6 +2137,19 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "mercor",
+    "categoryId": "leader_board",
+    "name": "Mercor",
+    "company": "Mercor",
+    "description": "由行业专家构建的 APEX 评测榜单，评估大模型在金融、法律、咨询与医疗等真实专业任务的表现。",
+    "descriptionEn": "Expert-crafted APEX benchmark evaluating AI models on real-world professional tasks across finance, law, and consulting.",
+    "url": "https://www.mercor.com/",
+    "icon": "mercor.webp",
+    "features": [],
+    "status": "active",
+    "addedAt": "2026-12-12"
   },
   {
     "id": "designarena",
@@ -2814,117 +3247,5 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
-  },
-  {
-    "id": "synara",
-    "categoryId": "agent_development_environment",
-    "name": "Synara",
-    "nameEn": "Synara",
-    "company": "Synara",
-    "companyEn": "Synara",
-    "description": "开源本地优先的编码智能体工作台，支持独立工作区并行运行、代码差异审查与跨设备远程操控。",
-    "descriptionEn": "Open-source local-first ADE for running coding agents in parallel Git worktrees with diff review and remote control.",
-    "url": "https://trysynara.com/",
-    "icon": "synara.webp",
-    "features": [
-      "Desktop",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-08"
-  },
-  {
-    "id": "traycer",
-    "categoryId": "agent_development_environment",
-    "name": "Traycer",
-    "nameEn": "Traycer",
-    "company": "Traycer",
-    "companyEn": "Traycer",
-    "description": "开源桌面端智能体开发工作台，主打先规划规约再交由多种编码代理在独立工作区并行执行。",
-    "descriptionEn": "Open-source ADE focused on shared specs and parallel execution across coding agents with isolated worktrees.",
-    "url": "https://traycer.ai/",
-    "icon": "traycer.webp",
-    "features": [
-      "Desktop",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-08"
-  },
-  {
-    "id": "mercor",
-    "categoryId": "leader_board",
-    "name": "Mercor",
-    "company": "Mercor",
-    "description": "由行业专家构建的 APEX 评测榜单，评估大模型在金融、法律、咨询与医疗等真实专业任务的表现。",
-    "descriptionEn": "Expert-crafted APEX benchmark evaluating AI models on real-world professional tasks across finance, law, and consulting.",
-    "url": "https://www.mercor.com/",
-    "icon": "mercor.webp",
-    "features": [],
-    "status": "active",
-    "addedAt": "2026-12-12"
-  },
-  {
-    "id": "voido",
-    "categoryId": "agent_development_environment",
-    "name": "Voido",
-    "nameEn": "Voido",
-    "company": "Void Vision",
-    "companyEn": "Void Vision",
-    "description": "面向 macOS 的本地优先智能体工作台，在独立工作区并行调度编码代理并整合任务、笔记与画布。",
-    "descriptionEn": "Local-first macOS workspace for running coding agents in parallel worktrees alongside tasks, notes, and canvas.",
-    "url": "https://voido.ai/",
-    "icon": "voido.webp",
-    "features": [
-      "Desktop"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-12"
-  },
-  {
-    "id": "orkas",
-    "categoryId": "coding_assistant",
-    "name": "Orkas",
-    "company": "粟雨科技",
-    "companyEn": "Graindrop Limited",
-    "description": "开源本地多智能体桌面应用，由指挥官协调 Claude Code、Codex 等代理交付可审阅的代码改动。",
-    "descriptionEn": "Open-source local desktop app coordinating Claude Code, Codex, and specialist agents for reviewable code changes.",
-    "url": "https://orkas.ai/",
-    "icon": "orkas.webp",
-    "features": [
-      "Desktop"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-19"
-  },
-  {
-    "id": "muse-code",
-    "categoryId": "coding_assistant",
-    "name": "Muse Code",
-    "company": "Meta",
-    "description": "面向终端与 CI 的编程代理，基于 Muse 模型，支持多代理并行、沙箱审批与多模态生成。",
-    "descriptionEn": "Terminal and CI coding agent built for Muse models, with parallel agents, OS sandboxing, workflows, and media tools.",
-    "url": "https://dev.meta.ai/products/muse-code",
-    "icon": "muse.webp",
-    "features": [
-      "CLI"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-26"
-  },
-  {
-    "id": "pi",
-    "categoryId": "coding_assistant",
-    "name": "Pi",
-    "company": "Earendil",
-    "description": "极简可扩展的开源终端编程代理，支持 40+ 模型提供商，通过扩展、技能与包定制工作流。",
-    "descriptionEn": "Minimal, malleable open-source terminal coding agent supporting 40+ model providers, extensible via extensions, skills, and packages.",
-    "url": "https://pi.dev/",
-    "icon": "pi.webp",
-    "features": [
-      "CLI"
-    ],
-    "status": "active",
-    "addedAt": "2027-01-01"
   }
 ]
