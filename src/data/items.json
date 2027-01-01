@@ -1474,6 +1474,25 @@
     "addedAt": "2027-01-01"
   },
   {
+    "id": "genspark",
+    "categoryId": "personal_office",
+    "name": "Genspark",
+    "company": "MainFunc",
+    "description": "多智能体 AI 办公空间，支持联网调研与自动生成幻灯片、表格及文档，覆盖网页、桌面与移动端。",
+    "descriptionEn": "All-in-one multi-agent AI workspace for deep research and generating slides, sheets, and docs across web, desktop, and mobile.",
+    "url": "https://www.genspark.ai/",
+    "icon": "genspark.webp",
+    "features": [
+      "智能体",
+      "联网搜索",
+      "深度研究",
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": "autoclaw",
     "categoryId": "personal_office",
     "name": "AutoClaw",
