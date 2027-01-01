@@ -1988,6 +1988,22 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "elicit",
+    "categoryId": "academic_research",
+    "name": "Elicit",
+    "company": "Elicit",
+    "description": "AI 科研文献综述助手，支持论文检索筛选、PDF 结构化数据提取与带引证的系统综述报告。",
+    "descriptionEn": "AI research assistant for paper search, systematic screening, structured PDF data extraction, and cited reports.",
+    "url": "https://elicit.com/",
+    "icon": "elicit.webp",
+    "features": [
+      "深度研究",
+      "智能体"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": "rflow",
     "categoryId": "academic_research",
     "name": "Research Flow",
@@ -2014,6 +2030,22 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2026-12-05"
+  },
+  {
+    "id": "consensus",
+    "categoryId": "academic_research",
+    "name": "Consensus",
+    "company": "Consensus NLP, Inc.",
+    "description": "面向同行评审论文的 AI 学术搜索引擎，提供共识度仪、研究快照与带引用的深度文献综述。",
+    "descriptionEn": "AI academic search engine for peer-reviewed papers with Consensus Meter, Study Snapshots, and cited deep reviews.",
+    "url": "https://consensus.app/search/",
+    "icon": "consensus.webp",
+    "features": [
+      "深度研究",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
   },
   {
     "id": "ai2-scholarqa",
