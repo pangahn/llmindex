@@ -2911,5 +2911,20 @@
     ],
     "status": "active",
     "addedAt": "2026-12-26"
+  },
+  {
+    "id": "pi",
+    "categoryId": "coding_assistant",
+    "name": "Pi",
+    "company": "Earendil",
+    "description": "极简可扩展的开源终端编程代理，支持 40+ 模型提供商，通过扩展、技能与包定制工作流。",
+    "descriptionEn": "Minimal, malleable open-source terminal coding agent supporting 40+ model providers, extensible via extensions, skills, and packages.",
+    "url": "https://pi.dev/",
+    "icon": "pi.webp",
+    "features": [
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
   }
 ]
