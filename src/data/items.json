@@ -2187,16 +2187,16 @@
   {
     "id": "lmsys",
     "categoryId": "leader_board",
-    "name": "LMArena",
+    "name": "Arena",
     "company": "LMSYS",
     "description": "广受参考的大模型匿名双盲对战平台，汇集真实用户成对投票计算文本、编程与视觉 Elo 排名。",
     "descriptionEn": "Crowdsourced blind comparison arena computing Elo leaderboards across chat, coding, and vision.",
-    "url": "https://lmarena.ai/",
+    "url": "https://arena.ai/",
     "icon": "lmsys.webp",
     "features": [],
-    "status": "hidden",
+    "status": "active",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-01"
   },
   {
     "id": "opencompass",
