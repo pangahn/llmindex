@@ -722,11 +722,11 @@
   {
     "id": "kilo-code",
     "categoryId": "coding_assistant",
-    "name": "Kilo Code",
+    "name": "Kilo",
     "company": "Kilo",
     "description": "支持多模型灵活接入的全端编程代理，覆盖桌面、IDE、CLI 与 Web，可手机远控任务。",
     "descriptionEn": "Model-agnostic coding agent across desktop, IDE, CLI, and web with iOS and Android control for local or cloud runs.",
-    "url": "https://kilo.ai/",
+    "url": "https://kilo.ai/desktop",
     "icon": "kilocode.webp",
     "features": [
       "Desktop",
@@ -736,7 +736,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-01"
   },
   {
     "id": "kimi-code",
