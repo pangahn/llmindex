@@ -1678,6 +1678,19 @@
     "updatedAt": "2026-12-05"
   },
   {
+    "id": "frontier-rsi",
+    "categoryId": "leader_board",
+    "name": "FrontierRSI",
+    "company": "Abundant AI",
+    "description": "聚焦 AI 递归自我改进的公开评测榜，以开放式 GPU 任务评估训练、推理与内核优化。",
+    "descriptionEn": "Public recursive self-improvement benchmark evaluating AI agents on open-ended training, inference, and GPU kernel tasks.",
+    "url": "https://frontier-rsi.org/",
+    "icon": "frontier-rsi.webp",
+    "features": [],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": "livebench",
     "categoryId": "leader_board",
     "name": "LiveBench",
