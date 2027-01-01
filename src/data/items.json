@@ -684,11 +684,11 @@
   {
     "id": "codebuddy",
     "categoryId": "coding_assistant",
-    "name": "CodeBuddy",
+    "name": "WorkBuddy Code",
     "company": "腾讯云",
     "companyEn": "Tencent Cloud",
-    "description": "贴合团队研发协同的编程代理，覆盖 IDE、CLI 与 Web，支持手机网页与企业微信跟进。",
-    "descriptionEn": "Team-oriented coding agent across IDE, CLI, and web with progress tracking via mobile web and WeCom.",
+    "description": "原 CodeBuddy，覆盖 IDE、CLI、Web 的团队编程代理，支持手机与企业微信。",
+    "descriptionEn": "Team-oriented coding agent (formerly CodeBuddy) across IDE, CLI, and web with mobile web and WeCom tracking.",
     "url": "https://www.codebuddy.cn/",
     "urlEn": "https://www.codebuddy.ai/",
     "icon": "codebuddy.webp",
@@ -699,7 +699,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2027-01-01"
   },
   {
     "id": "doubao-work",
