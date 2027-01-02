@@ -1553,13 +1553,70 @@
     "nameEn": "T3 Code",
     "company": "T3 Tools",
     "companyEn": "T3 Tools",
-    "description": "统一管理多种编码智能体的会话，支持独立工作区、代码差异审查和手机远程操作。",
-    "descriptionEn": "Manage coding-agent threads in one interface with independent worktrees, diff review, and mobile access.",
+    "description": "集中管理编码智能体会话，支持独立工作区、代码审查和手机远控。Intel Mac 请下载 x64 版。",
+    "descriptionEn": "Manage coding agents in separate worktrees, review diffs, and access sessions from your phone. On Intel Macs, download the x64 build.",
     "url": "https://t3.codes/",
     "icon": "t3-code.webp",
     "features": [
       "Desktop",
       "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "paseo",
+    "categoryId": "agent_development_environment",
+    "name": "Paseo",
+    "nameEn": "Paseo",
+    "company": "Paseo",
+    "companyEn": "Paseo",
+    "description": "在自有设备上并行运行不同编码智能体，支持独立工作区、改动审查和跨设备接续。",
+    "descriptionEn": "Run coding agents on your own machines with independent worktrees, diff review, and cross-device access.",
+    "url": "https://paseo.sh/",
+    "icon": "paseo.webp",
+    "features": [
+      "Desktop",
+      "CLI",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05"
+  },
+  {
+    "id": "multica",
+    "categoryId": "agent_development_environment",
+    "name": "Multica",
+    "nameEn": "Multica",
+    "company": "Multica",
+    "companyEn": "Multica",
+    "description": "在共享看板上向编码智能体分派工单，连接团队设备执行并跟踪进度。官方桌面端需登录。",
+    "descriptionEn": "Assign issues to coding agents on a shared board and track runs on connected machines. The official desktop app requires sign-in.",
+    "url": "https://multica.ai/",
+    "icon": "multica.webp",
+    "features": [
+      "Desktop",
+      "CLI"
+    ],
+    "status": "active",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "conductor",
+    "categoryId": "agent_development_environment",
+    "name": "Conductor",
+    "nameEn": "Conductor",
+    "company": "Conductor",
+    "companyEn": "Conductor",
+    "description": "支持在本地或云端并行运行编码智能体，队友可共享工作区、审查代码和提交改动。",
+    "descriptionEn": "Run coding agents in parallel across Mac and cloud workspaces with shared sessions and code review.",
+    "url": "https://www.conductor.build/",
+    "icon": "conductor.webp",
+    "features": [
+      "Desktop",
       "Mobile"
     ],
     "status": "active",
@@ -1585,76 +1642,22 @@
     "addedAt": "2026-12-05"
   },
   {
-    "id": "multica",
+    "id": "traycer",
     "categoryId": "agent_development_environment",
-    "name": "Multica",
-    "nameEn": "Multica",
-    "company": "Multica",
-    "companyEn": "Multica",
-    "description": "在共享看板上向编码智能体分派工单，连接团队机器执行，并在原任务中追踪进度。",
-    "descriptionEn": "Assign issues to coding agents on a shared board and track runs executed on connected machines.",
-    "url": "https://multica.ai/",
-    "icon": "multica.webp",
-    "features": [
-      "Desktop",
-      "CLI"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "paseo",
-    "categoryId": "agent_development_environment",
-    "name": "Paseo",
-    "nameEn": "Paseo",
-    "company": "Paseo",
-    "companyEn": "Paseo",
-    "description": "在自有设备上并行运行不同编码智能体，支持独立工作区、改动审查和跨设备接续。",
-    "descriptionEn": "Run coding agents on your own machines with independent worktrees, diff review, and cross-device access.",
-    "url": "https://paseo.sh/",
-    "icon": "paseo.webp",
-    "features": [
-      "Desktop",
-      "CLI",
-      "Mobile"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "conductor",
-    "categoryId": "agent_development_environment",
-    "name": "Conductor",
-    "nameEn": "Conductor",
-    "company": "Conductor",
-    "companyEn": "Conductor",
-    "description": "支持在本地或云端并行运行编码智能体，队友可共享工作区、审查代码和提交改动。",
-    "descriptionEn": "Run coding agents in parallel across Mac and cloud workspaces with shared sessions and code review.",
-    "url": "https://www.conductor.build/",
-    "icon": "conductor.webp",
+    "name": "Traycer",
+    "nameEn": "Traycer",
+    "company": "Traycer",
+    "companyEn": "Traycer",
+    "description": "开源桌面端智能体开发工作台，主打先规划规约再交由多种编码代理在独立工作区并行执行。",
+    "descriptionEn": "Open-source ADE focused on shared specs and parallel execution across coding agents with isolated worktrees.",
+    "url": "https://traycer.ai/",
+    "icon": "traycer.webp",
     "features": [
       "Desktop",
       "Mobile"
     ],
     "status": "active",
-    "addedAt": "2026-12-05"
-  },
-  {
-    "id": "emdash-classic",
-    "categoryId": "agent_development_environment",
-    "name": "Emdash Classic",
-    "nameEn": "Emdash Classic",
-    "company": "General Action",
-    "companyEn": "General Action",
-    "description": "在本地或远程机器上并行运行编码智能体，支持导入工单、审查代码和查看构建检查。",
-    "descriptionEn": "Run coding agents locally or over SSH, bring in issue context, and review diffs, pull requests, and CI checks.",
-    "url": "https://emdash.com/classic",
-    "icon": "emdash-classic.webp",
-    "features": [
-      "Desktop"
-    ],
-    "status": "active",
-    "addedAt": "2026-12-05"
+    "addedAt": "2026-12-08"
   },
   {
     "id": "synara",
@@ -1675,22 +1678,22 @@
     "addedAt": "2026-12-08"
   },
   {
-    "id": "traycer",
+    "id": "emdash-classic",
     "categoryId": "agent_development_environment",
-    "name": "Traycer",
-    "nameEn": "Traycer",
-    "company": "Traycer",
-    "companyEn": "Traycer",
-    "description": "开源桌面端智能体开发工作台，主打先规划规约再交由多种编码代理在独立工作区并行执行。",
-    "descriptionEn": "Open-source ADE focused on shared specs and parallel execution across coding agents with isolated worktrees.",
-    "url": "https://traycer.ai/",
-    "icon": "traycer.webp",
+    "name": "Emdash Classic",
+    "nameEn": "Emdash Classic",
+    "company": "General Action",
+    "companyEn": "General Action",
+    "description": "在本地或远程机器上并行运行编码智能体，支持导入工单、审查代码和查看构建检查。",
+    "descriptionEn": "Run coding agents locally or over SSH, bring in issue context, and review diffs, pull requests, and CI checks.",
+    "url": "https://emdash.com/classic",
+    "icon": "emdash-classic.webp",
     "features": [
-      "Desktop",
-      "Mobile"
+      "Desktop"
     ],
-    "status": "active",
-    "addedAt": "2026-12-08"
+    "status": "hidden",
+    "addedAt": "2026-12-05",
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "voido",
@@ -1706,8 +1709,9 @@
     "features": [
       "Desktop"
     ],
-    "status": "active",
-    "addedAt": "2026-12-12"
+    "status": "hidden",
+    "addedAt": "2026-12-12",
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "perplexity",
@@ -2220,20 +2224,6 @@
     "addedAt": "2026-12-12"
   },
   {
-    "id": "designarena",
-    "categoryId": "leader_board",
-    "name": "Design Arena",
-    "company": "Design Arena",
-    "description": "聚焦前端界面审美与交互代码生成的双盲对战榜，由真实用户投票统计各模型设计水准。",
-    "descriptionEn": "Crowdsourced blind head-to-head arena ranking models on UI aesthetics, web apps, and visual craft.",
-    "url": "https://www.designarena.ai/",
-    "icon": "designarena.webp",
-    "features": [],
-    "status": "hidden",
-    "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
-  },
-  {
     "id": "lmsys",
     "categoryId": "leader_board",
     "name": "Arena",
@@ -2246,6 +2236,20 @@
     "status": "active",
     "addedAt": "2025-11-28",
     "updatedAt": "2027-01-01"
+  },
+  {
+    "id": "designarena",
+    "categoryId": "leader_board",
+    "name": "Design Arena",
+    "company": "Design Arena",
+    "description": "聚焦前端界面审美与交互代码生成的双盲对战榜，由真实用户投票统计各模型设计水准。",
+    "descriptionEn": "Crowdsourced blind head-to-head arena ranking models on UI aesthetics, web apps, and visual craft.",
+    "url": "https://www.designarena.ai/",
+    "icon": "designarena.webp",
+    "features": [],
+    "status": "hidden",
+    "addedAt": "2025-11-28",
+    "updatedAt": "2026-12-05"
   },
   {
     "id": "opencompass",
