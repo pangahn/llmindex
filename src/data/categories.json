@@ -89,10 +89,10 @@
   },
   {
     "id": "model_service",
-    "name": "模型接口",
+    "name": "开放平台",
     "nameEn": "API",
     "description": "面向开发者的模型开放接口、聚合路由网关与高吞吐云端推理平台。",
     "descriptionEn": "Developer API consoles, unified model gateways, and high-throughput cloud inference platforms.",
-    "status": "hidden"
+    "status": "active"
   }
 ]
