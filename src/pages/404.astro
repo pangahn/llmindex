@@ -5,6 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { getActiveCatalog } from '../lib/catalog';
 
 const { site, totalActiveItems } = getActiveCatalog('zh');
+const { totalActiveItems: totalActiveItemsEn } = getActiveCatalog('en');
 ---
 
 <BaseLayout
@@ -83,7 +84,7 @@ const { site, totalActiveItems } = getActiveCatalog('zh');
   }
 </style>
 
-<script is:inline define:vars={{ totalActiveItems }}>
+<script is:inline define:vars={{ totalActiveItemsEn }}>
   (function () {
     if (!window.location.pathname.startsWith('/en/')) return;
     document.documentElement.lang = 'en';
@@ -96,7 +97,7 @@ const { site, totalActiveItems } = getActiveCatalog('zh');
     if (desc) {
       desc.textContent =
         'No route is indexed at this URL. Return home to browse all ' +
-        totalActiveItems +
+        totalActiveItemsEn +
         ' curated AI tools.';
     }
     if (home) {

@@ -2,7 +2,7 @@ import categoriesRaw from '../data/categories.json';
 import itemsRaw from '../data/items.json';
 import siteRaw from '../data/site.json';
 import tagsRaw from '../data/tags.json';
-import type { Locale } from './i18n';
+import { isItemVisibleInLocale, type Locale } from './i18n';
 import {
   CategoriesSchema,
   ItemsSchema,
@@ -158,7 +158,9 @@ export function getActiveCatalog(locale: Locale = 'zh'): ActiveCatalog {
   const site = getSiteConfig(locale);
   const vocabTags = getTagVocabulary();
   const categories = CategoriesSchema.parse(categoriesRaw).filter((c) => c.status === 'active');
-  const activeItems = ItemsSchema.parse(itemsRaw).filter((i) => i.status === 'active');
+  const activeItems = ItemsSchema.parse(itemsRaw).filter(
+    (i) => i.status === 'active' && isItemVisibleInLocale(i.locales, locale),
+  );
 
   const itemsByCategory = new Map<string, ResolvedItem[]>();
 

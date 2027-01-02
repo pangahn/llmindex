@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import { SUPPORTED_LOCALES } from './i18n';
+
+export const LocaleSchema = z.enum(SUPPORTED_LOCALES);
 
 export const StatusSchema = z.enum(['active', 'hidden']);
 export type Status = z.infer<typeof StatusSchema>;
@@ -93,6 +96,7 @@ export const ItemSchema = z.object({
   urlEn: HttpUrlSchema.optional(),
   icon: IconFilenameSchema,
   features: z.array(z.string().min(1)).default([]),
+  locales: z.array(LocaleSchema).min(1).optional(),
   status: StatusSchema,
   addedAt: IsoDateSchema.optional(),
   updatedAt: IsoDateSchema.optional(),

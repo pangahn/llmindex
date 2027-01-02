@@ -1,4 +1,13 @@
-export type Locale = 'zh' | 'en';
+export const SUPPORTED_LOCALES = ['zh', 'en'] as const;
+export type Locale = (typeof SUPPORTED_LOCALES)[number];
+
+export function isItemVisibleInLocale(
+  locales: readonly Locale[] | undefined,
+  locale: Locale,
+): boolean {
+  if (!locales || locales.length === 0) return true;
+  return locales.includes(locale);
+}
 
 export function localePath(path: string, locale: Locale): string {
   const withLeading = path.startsWith('/') ? path : `/${path}`;

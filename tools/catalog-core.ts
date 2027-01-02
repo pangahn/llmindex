@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { SUPPORTED_LOCALES, type Locale } from '../src/lib/i18n';
 import {
   CategoriesSchema,
   ItemsSchema,
@@ -95,7 +96,17 @@ export function canonicalizeCategory(cat: Category): Category {
   };
 }
 
+function normalizeLocales(locales?: readonly Locale[]): Locale[] | undefined {
+  if (!locales || locales.length === 0) return undefined;
+  const normalized = SUPPORTED_LOCALES.filter((l) => locales.includes(l));
+  if (normalized.length === 0 || normalized.length === SUPPORTED_LOCALES.length) {
+    return undefined;
+  }
+  return normalized;
+}
+
 export function canonicalizeItem(item: Item): Item {
+  const locales = normalizeLocales(item.locales);
   const result: Item = {
     id: item.id,
     categoryId: item.categoryId,
@@ -109,6 +120,7 @@ export function canonicalizeItem(item: Item): Item {
     ...(item.urlEn?.trim() ? { urlEn: stripUtmParams(item.urlEn.trim()) } : {}),
     icon: item.icon.trim().toLowerCase(),
     features: Array.from(new Set((item.features ?? []).map((f) => f.trim()).filter(Boolean))),
+    ...(locales ? { locales } : {}),
     status: item.status,
   };
   if (item.addedAt) result.addedAt = item.addedAt;

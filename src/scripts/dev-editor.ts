@@ -1,4 +1,5 @@
 import Sortable from 'sortablejs';
+import { isItemVisibleInLocale, type Locale } from '../lib/i18n';
 import type { Category, Item, SiteConfig, Status } from '../lib/schema';
 
 interface CatalogPayload {
@@ -227,6 +228,17 @@ const EDITOR_STYLES = `
   }
   html.dark .dev-hidden-badge {
     color: #f87171;
+  }
+  .dev-locale-badge {
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background: rgba(2, 132, 199, 0.12);
+    color: #0369a1;
+    font-weight: 500;
+  }
+  html.dark .dev-locale-badge {
+    color: #38bdf8;
   }
 
   /* Add tool tile in each category */
@@ -634,7 +646,8 @@ export function initDevEditor(): void {
   if (!sectionsEl || !navListEl) return;
   const sectionsContainer: HTMLElement = sectionsEl;
   const navList: HTMLElement = navListEl;
-  const isEnPage = document.documentElement.dataset.locale === 'en';
+  const currentLocale: Locale = document.documentElement.dataset.locale === 'en' ? 'en' : 'zh';
+  const isEnPage = currentLocale === 'en';
 
   // Inject styles
   const styleEl = document.createElement('style');
@@ -784,12 +797,22 @@ export function initDevEditor(): void {
           <label>功能标签（点击切换）</label>
           <div id="di-tags" class="dev-tag-grid"></div>
         </div>
-        <div class="dev-field">
-          <label for="di-status">展示状态</label>
-          <select id="di-status" class="dev-select">
-            <option value="active">active（前台展示）</option>
-            <option value="hidden">hidden（隐藏不展示）</option>
-          </select>
+        <div class="dev-field-row">
+          <div class="dev-field">
+            <label for="di-status">展示状态</label>
+            <select id="di-status" class="dev-select">
+              <option value="active">active（前台展示）</option>
+              <option value="hidden">hidden（隐藏不展示）</option>
+            </select>
+          </div>
+          <div class="dev-field">
+            <label for="di-locales">可见语言页</label>
+            <select id="di-locales" class="dev-select">
+              <option value="">中英文页均展示（默认）</option>
+              <option value="zh">仅中文页（/）</option>
+              <option value="en">仅英文页（/en/）</option>
+            </select>
+          </div>
         </div>
       </div>
       <div class="dev-panel-foot">
@@ -1068,7 +1091,13 @@ export function initDevEditor(): void {
     a.dataset.tooltip = displayDesc || '';
     a.className =
       'tool-card group relative flex overflow-hidden rounded-xl border border-neutral-200/85 bg-white px-3.5 pt-3 transition-all duration-200 hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 dark:border-neutral-800/85 dark:bg-neutral-900/75 dark:hover:border-neutral-700 dark:hover:bg-neutral-900 dark:focus-visible:outline-neutral-100';
-    if (item.status === 'hidden') {
+    const visibleInCurrentLocale = isItemVisibleInLocale(item.locales, currentLocale);
+    const localeBadge =
+      item.locales?.length === 1
+        ? `<span class="dev-locale-badge">${item.locales[0] === 'zh' ? '仅中文' : '仅英文'}</span>`
+        : '';
+
+    if (item.status === 'hidden' || !visibleInCurrentLocale) {
       a.classList.add('dev-item-hidden');
     }
 
@@ -1091,6 +1120,7 @@ export function initDevEditor(): void {
         <span class="dev-card-drag-hint">
           <span>⋮⋮</span>
           ${item.status === 'hidden' ? '<span class="dev-hidden-badge">已隐藏</span>' : ''}
+          ${localeBadge}
         </span>
         <div class="dev-card-actions">
           <button type="button" class="dev-icon-btn" data-card-act="edit" title="编辑详情">✎ 编辑</button>
@@ -1113,7 +1143,9 @@ export function initDevEditor(): void {
   }
 
   function updateHiddenCounter() {
-    const hiddenItemsCount = items.filter((i) => i.status === 'hidden').length;
+    const hiddenItemsCount = items.filter(
+      (i) => i.status === 'hidden' || !isItemVisibleInLocale(i.locales, currentLocale),
+    ).length;
     const hiddenCatsCount = categories.filter((c) => c.status === 'hidden').length;
     const totalHidden = hiddenItemsCount + hiddenCatsCount;
     toggleHiddenBtn.textContent = showHidden
@@ -1130,7 +1162,9 @@ export function initDevEditor(): void {
     const visibleCats = showHidden ? categories : categories.filter((c) => c.status === 'active');
     const itemsByCat = new Map<string, Item[]>();
     for (const item of items) {
-      if (!showHidden && item.status !== 'active') continue;
+      if (!showHidden && (item.status !== 'active' || !isItemVisibleInLocale(item.locales, currentLocale))) {
+        continue;
+      }
       const list = itemsByCat.get(item.categoryId);
       if (list) list.push(item);
       else itemsByCat.set(item.categoryId, [item]);
@@ -1224,7 +1258,9 @@ export function initDevEditor(): void {
 
     // Update top search placeholder count
     const activeCatIds = new Set(categories.filter((c) => c.status === 'active').map((c) => c.id));
-    const frontActiveCount = items.filter((i) => i.status === 'active' && activeCatIds.has(i.categoryId)).length;
+    const frontActiveCount = items.filter(
+      (i) => i.status === 'active' && activeCatIds.has(i.categoryId) && isItemVisibleInLocale(i.locales, currentLocale),
+    ).length;
     const searchInputEl = document.getElementById('catalog-search') as HTMLInputElement | null;
     if (searchInputEl) {
       searchInputEl.placeholder = isEnPage
@@ -1281,21 +1317,42 @@ export function initDevEditor(): void {
       if (navPillCount) navPillCount.textContent = String(catList.length);
     }
 
-    // Reconstruct full items array preserving all hidden/unrendered items safely
+    // Reconstruct full items array while preserving hidden and other-locale items
+    // in their original slots so sorting on one locale never drops or scrambles another.
     const nextItems: Item[] = [];
+    const emittedIds = new Set<string>();
     for (const cat of categories) {
       const visibleInCat = domByCat.get(cat.id) ?? [];
-      nextItems.push(...visibleInCat);
-      for (const item of items) {
-        if (item.categoryId === cat.id && !placedIds.has(item.id)) {
-          placedIds.add(item.id);
-          nextItems.push(item);
+      const originalInCat = items.filter((i) => i.categoryId === cat.id);
+      let cursor = 0;
+
+      for (const orig of originalInCat) {
+        if (!placedIds.has(orig.id)) {
+          if (!emittedIds.has(orig.id)) {
+            emittedIds.add(orig.id);
+            nextItems.push(orig);
+          }
+        } else if (cursor < visibleInCat.length) {
+          const next = visibleInCat[cursor++];
+          if (!emittedIds.has(next.id)) {
+            emittedIds.add(next.id);
+            nextItems.push(next);
+          }
+        }
+      }
+
+      while (cursor < visibleInCat.length) {
+        const next = visibleInCat[cursor++];
+        if (!emittedIds.has(next.id)) {
+          emittedIds.add(next.id);
+          nextItems.push(next);
         }
       }
     }
     // Safety fallback for any item whose category wasn't in categories
     for (const item of items) {
-      if (!placedIds.has(item.id)) {
+      if (!emittedIds.has(item.id)) {
+        emittedIds.add(item.id);
         nextItems.push(item);
       }
     }
@@ -1363,6 +1420,7 @@ export function initDevEditor(): void {
     iconGrid: itemBackdrop.querySelector('#di-icon-grid') as HTMLElement,
     tagsBox: itemBackdrop.querySelector('#di-tags') as HTMLElement,
     itemStatus: itemBackdrop.querySelector('#di-status') as HTMLSelectElement,
+    locales: itemBackdrop.querySelector('#di-locales') as HTMLSelectElement,
     deleteBtn: itemBackdrop.querySelector('#di-delete') as HTMLButtonElement,
     createBtn: itemBackdrop.querySelector('#di-create') as HTMLButtonElement,
   };
@@ -1493,6 +1551,7 @@ export function initDevEditor(): void {
       di.descEn.value = item.descriptionEn || '';
       di.icon.value = item.icon;
       di.itemStatus.value = item.status;
+      di.locales.value = item.locales?.length === 1 ? item.locales[0] : '';
       editingItemTags = new Set(item.features || []);
       di.deleteBtn.hidden = false;
       di.createBtn.hidden = true;
@@ -1514,6 +1573,7 @@ export function initDevEditor(): void {
       di.descEn.value = '';
       di.icon.value = '';
       di.itemStatus.value = 'active';
+      di.locales.value = '';
       editingItemTags = new Set();
       di.deleteBtn.hidden = true;
       di.createBtn.hidden = false;
@@ -1548,6 +1608,8 @@ export function initDevEditor(): void {
     const descriptionEn = di.descEn.value.trim();
     const icon = di.icon.value.trim().toLowerCase();
     const status = (di.itemStatus.value === 'hidden' ? 'hidden' : 'active') as Status;
+    const rawLocale = di.locales.value;
+    const locales: Locale[] | undefined = rawLocale === 'zh' || rawLocale === 'en' ? [rawLocale] : undefined;
 
     if (!name) return { error: '请填写工具名称' };
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
@@ -1591,6 +1653,7 @@ export function initDevEditor(): void {
       ...(urlEn ? { urlEn } : {}),
       icon,
       features: Array.from(editingItemTags),
+      ...(locales ? { locales } : {}),
       status,
       addedAt: existing?.addedAt || todayIso(),
       ...(existing ? { updatedAt: todayIso() } : {}),
@@ -1677,6 +1740,9 @@ export function initDevEditor(): void {
     if (editingItemId) saveEditedItemNow();
   });
   di.itemStatus.addEventListener('change', () => {
+    if (editingItemId) saveEditedItemNow();
+  });
+  di.locales.addEventListener('change', () => {
     if (editingItemId) saveEditedItemNow();
   });
 

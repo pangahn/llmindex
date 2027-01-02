@@ -4,6 +4,7 @@ import {
   saveItems,
   todayIsoDate,
 } from '../catalog-core';
+import { isItemVisibleInLocale, SUPPORTED_LOCALES, type Locale } from '../../src/lib/i18n';
 import { ItemSchema, type Item } from '../../src/lib/schema';
 
 interface ParsedArgs {
@@ -83,11 +84,19 @@ async function main() {
       const { categories, items } = loadCatalog();
       const categoryFilter = typeof flags.category === 'string' ? flags.category : undefined;
       const statusFilter = typeof flags.status === 'string' ? flags.status : undefined;
+      const localeFilter =
+        typeof flags.locale === 'string' && SUPPORTED_LOCALES.includes(flags.locale as Locale)
+          ? (flags.locale as Locale)
+          : undefined;
+      if (typeof flags.locale === 'string' && !localeFilter) {
+        throw new Error(`无效的 locale 参数: ${flags.locale}（仅支持 zh 或 en）`);
+      }
       const missingDesc = flags['missing-desc'] === true;
 
       const filtered = items.filter((item) => {
         if (categoryFilter && item.categoryId !== categoryFilter) return false;
         if (statusFilter && item.status !== statusFilter) return false;
+        if (localeFilter && !isItemVisibleInLocale(item.locales, localeFilter)) return false;
         if (missingDesc && item.description.trim().length > 0) return false;
         return true;
       });
@@ -213,7 +222,7 @@ async function main() {
     console.error(
       [
         'Usage:',
-        '  pnpm catalog:list [--category <id>] [--status active|hidden] [--missing-desc]',
+        '  pnpm catalog:list [--category <id>] [--status active|hidden] [--locale zh|en] [--missing-desc]',
         '  pnpm catalog:add --file <path> | --data \'<json>\' | --stdin',
         '  pnpm catalog:update --file <path> | --id <id> --data \'<patch>\' | --stdin',
         '  pnpm catalog:delete --id <id>',
