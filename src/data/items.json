@@ -595,6 +595,23 @@
     "addedAt": "2027-01-01"
   },
   {
+    "id": "pickle",
+    "categoryId": "personal_assistant",
+    "name": "Pickle",
+    "company": "Pickle",
+    "description": "个人 AI 助理，经确认后可代打电话、网页预订下单，连接常用应用并与好友助理协商日程。",
+    "descriptionEn": "Personal AI agent that makes phone calls, books reservations, places orders, and coordinates plans with friends with your approval.",
+    "url": "https://pickle.com/",
+    "icon": "pickle.webp",
+    "features": [
+      "智能体",
+      "Desktop",
+      "Mobile"
+    ],
+    "status": "active",
+    "addedAt": "2027-01-01"
+  },
+  {
     "id": "xiaodou",
     "categoryId": "personal_assistant",
     "name": "小豆",
