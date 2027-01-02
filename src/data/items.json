@@ -81,12 +81,13 @@
     "id": "qianwen",
     "categoryId": "chat_assistant",
     "name": "千问",
-    "nameEn": "Qianwen",
+    "nameEn": "Qwen",
     "company": "阿里巴巴",
     "companyEn": "Alibaba",
     "description": "兼顾深度思考、联网检索与文档处理的综合助手，内置图像与视频创作能力。",
     "descriptionEn": "All-in-one Qwen assistant combining reasoning, web search, document tools, and media generation.",
     "url": "https://www.qianwen.com/",
+    "urlEn": "https://chat.qwen.ai/",
     "icon": "qianwen.webp",
     "features": [
       "多模态",
@@ -98,7 +99,7 @@
     ],
     "status": "active",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "doubao",
@@ -175,6 +176,7 @@
     "description": "主打长文本与多文件关联精读，支持联网核查、学术检索与深度研究整理。",
     "descriptionEn": "Built for long-context multi-file reading, cited web search, and structured deep research.",
     "url": "https://www.kimi.com/",
+    "urlEn": "https://www.kimi.ai/",
     "icon": "kimi.webp",
     "features": [
       "多模态",
@@ -184,7 +186,7 @@
     ],
     "status": "active",
     "addedAt": "2025-11-28",
-    "updatedAt": "2026-12-05"
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "chatglm",
@@ -638,7 +640,7 @@
     "companyEn": "Alibaba",
     "description": "千问内置个人助理，可持续跟踪价格与出行变化，调用阿里生态服务处理订单和售后。",
     "descriptionEn": "Built-in Qianwen personal agent that monitors price and travel changes and invokes Alibaba ecosystem services for orders and after-sales.",
-    "url": "https://www.qianwen.com/",
+    "url": "https://www.qianwen.com/chat/workbench",
     "icon": "qianwen-go.webp",
     "features": [
       "智能体",
@@ -646,7 +648,8 @@
       "Mobile"
     ],
     "status": "active",
-    "addedAt": "2027-01-01"
+    "addedAt": "2027-01-01",
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "lingguang",
@@ -989,6 +992,7 @@
     "description": "依托长上下文检索与理解代码库的编程代理，覆盖桌面、IDE 与 CLI，支持手机网页接管。",
     "descriptionEn": "Long-context coding agent across desktop, IDE extensions, and CLI with mobile web task handoff.",
     "url": "https://www.kimi.com/code/",
+    "urlEn": "https://www.kimi.ai/code/",
     "icon": "kimi.webp",
     "features": [
       "Desktop",
@@ -998,7 +1002,7 @@
     ],
     "status": "active",
     "addedAt": "2026-12-05",
-    "updatedAt": "2026-12-07"
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "zcode",
@@ -1464,6 +1468,7 @@
     "description": "面向知识工作者的桌面智能体，可读写本地文件与操作浏览器，支持多智能体协作和定时任务。",
     "descriptionEn": "Desktop agent for knowledge workers that reads local files, operates the browser, and supports multi-agent workflows and scheduled tasks.",
     "url": "https://www.kimi.com/products/kimi-work",
+    "urlEn": "https://www.kimi.ai/products/kimi-work",
     "icon": "kimi.webp",
     "features": [
       "智能体",
@@ -1471,7 +1476,7 @@
     ],
     "status": "active",
     "addedAt": "2027-01-01",
-    "updatedAt": "2027-01-01"
+    "updatedAt": "2027-01-02"
   },
   {
     "id": "manus",
