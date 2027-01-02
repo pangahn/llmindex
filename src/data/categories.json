@@ -18,7 +18,7 @@
   {
     "id": "coding_assistant",
     "name": "编程代理",
-    "nameEn": "Agent",
+    "nameEn": "Coding Agent",
     "description": "覆盖桌面、IDE、命令行与云端沙箱的编程代理及全栈开发工具。",
     "descriptionEn": "Coding agents and AI-native environments spanning desktop, IDE, CLI, and cloud sandboxes.",
     "status": "active"
